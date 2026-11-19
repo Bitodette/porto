@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: Bitodette/porto
+  branch: main
+  # base_url: https://sveltia-cms-auth.<akun>.workers.dev # aktifkan setelah OAuth client dibuat
+
+media_folder: public/media
+public_folder: /media
+
+collections:
+  - name: mata-kuliah
+    label: Mata Kuliah
+    label_singular: Mata Kuliah
+    folder: content/mata-kuliah
+    create: true
+    identifier_field: judul
+    fields:
+      - name: judul
+        label: Judul Mata Kuliah
+        widget: string
+      - name: deskripsi
+        label: Deskripsi Singkat
+        widget: text
+        hint: Tampil di daftar mata kuliah. Cukup 1–2 kalimat.
+      - name: topik
+        label: Topik
+        widget: list
+        required: false
+        hint: Kata kunci yang tampil sebagai label kecil. Tekan Enter untuk menambah.
+      - name: urutan
+        label: Urutan Tampil
+        widget: number
+        value_type: int
+        default: 10
+        hint: Angka kecil tampil lebih dulu. Pakai kelipatan 10 (10, 20, 30) agar mudah disisipi.
+      - name: body
+        label: Deskripsi Lengkap
+        widget: markdown
+        required: false
+        hint: Boleh dikosongkan.
+
+  - name: bab
+    label: Bab / Materi
+    label_singular: Bab
+    folder: content/bab
+    create: true
+    identifier_field: judul
+    fields:
+      - name: judul
+        label: Judul Bab
+        widget: string
+      - name: mata_kuliah
+        label: Mata Kuliah
+        widget: relation
+        collection: mata-kuliah
+        search_fields: [judul]
+        display_fields: [judul]
+        hint: Pilih mata kuliah tempat bab ini ditampilkan.
+      - name: ringkasan
+        label: Ringkasan
+        widget: text
+        hint: Tampil di daftar bab. Cukup 1–2 kalimat.
+      - name: urutan
+        label: Urutan Tampil
+        widget: number
+        value_type: int
+        default: 10
+        hint: Angka kecil tampil lebih dulu. Pakai kelipatan 10 (10, 20, 30).
+      - name: body
+        label: Isi Bab
+        widget: markdown
+
+  - name: riset
+    label: Riset
+    label_singular: Riset
+    folder: content/riset
+    create: true
+    identifier_field: judul
+    fields:
+      - name: judul
+        label: Judul Riset
+        widget: string
+      - name: tahun
+        label: Tahun
+        widget: number
+        value_type: int
+        min: 1900
+        max: 2100
+        required: false
+      - name: ringkasan
+        label: Ringkasan
+        widget: text
+        hint: Tampil di daftar riset. Cukup 1–2 kalimat.
+      - name: tautan
+        label: Tautan
+        widget: string
+        required: false
+        hint: URL halaman atau publikasi terkait, jika ada.
+      - name: body
+        label: Penjelasan Lengkap
+        widget: markdown
+        required: false
+
+  - name: publikasi
+    label: Publikasi
+    label_singular: Publikasi
+    folder: content/publikasi
+    create: true
+    identifier_field: judul
+    fields:
+      - name: judul
+        label: Judul Publikasi
+        widget: string
+      - name: penulis
+        label: Penulis
+        widget: string
+        hint: Pisahkan nama penulis dengan koma.
+      - name: tahun
+        label: Tahun
+        widget: number
+        value_type: int
+        min: 1900
+        max: 2100
+      - name: wadah
+        label: Jurnal / Konferensi / Penerbit
+        widget: string
+        required: false
+      - name: tautan
+        label: Tautan
+        widget: string
+        required: false
+        hint: URL DOI atau halaman publikasi, jika ada.
+      - name: body
+        label: Abstrak
+        widget: markdown
+        required: false
+
+  - name: aktivitas
+    label: Aktivitas
+    label_singular: Aktivitas
+    folder: content/aktivitas
+    create: true
+    identifier_field: judul
+    fields:
+      - name: judul
+        label: Judul Aktivitas
+        widget: string
+      - name: tanggal
+        label: Tanggal
+        widget: datetime
+        type: date
+      - name: ringkasan
+        label: Ringkasan
+        widget: text
+        hint: Tampil di daftar aktivitas. Cukup 1–2 kalimat.
+      - name: body
+        label: Penjelasan Lengkap
+        widget: markdown
+        required: false
+
+singletons:
+  - name: pengaturan
+    label: Pengaturan Situs
+    file: content/pengaturan.yml
+    fields:
+      - name: nama
+        label: Nama Lengkap
+        widget: string
+      - name: gelar
+        label: Gelar
+        widget: string
+        required: false
+        hint: Contoh — S.Kom., M.Kom.
+      - name: jabatan
+        label: Jabatan
+        widget: string
+        required: false
+      - name: institusi
+        label: Institusi
+        widget: string
+        required: false
+      - name: bio
+        label: Bio Singkat
+        widget: text
+        required: false
+      - name: email
+        label: Email
+        widget: string
+        required: false
+      - name: foto
+        label: Foto
+        widget: image
+        required: false
+      - name: cv
+        label: Berkas CV (PDF)
+        widget: file
+        required: false
+        hint: Unggah PDF. Ukuran disarankan di bawah 1 MB.
+      - name: tautan
+        label: Tautan
+        widget: list
+        required: false
+        hint: Contoh — Google Scholar, SINTA, LinkedIn.
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: url, label: URL, widget: string }
