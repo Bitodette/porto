@@ -4,7 +4,7 @@ backend:
   name: github
   repo: Bitodette/porto
   branch: main
-  # base_url: https://sveltia-cms-auth.<akun>.workers.dev # aktifkan setelah OAuth client dibuat
+  base_url: https://sveltia-cms-auth.farriiedd.workers.dev
 
 media_folder: public/media
 public_folder: /media
