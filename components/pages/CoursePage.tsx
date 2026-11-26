@@ -39,19 +39,6 @@ export default function CoursePage({ lang, slug }: { lang: Lang; slug: string })
             </p>
           ) : null}
 
-          {course.topik?.length ? (
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {course.topik.map((topic) => (
-                <li
-                  key={topic}
-                  className="border border-sand-200 bg-sand-50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sand-500"
-                >
-                  {topic}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
           {course.body ? (
             <div className="mt-9 max-w-3xl">
               <Markdown>{course.body}</Markdown>

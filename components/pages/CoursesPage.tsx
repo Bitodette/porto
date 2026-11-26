@@ -42,19 +42,6 @@ export default function CoursesPage({ lang }: { lang: Lang }) {
                         </p>
                       ) : null}
 
-                      {course.topik?.length ? (
-                        <ul className="mt-4 flex flex-wrap gap-2">
-                          {course.topik.map((topic) => (
-                            <li
-                              key={topic}
-                              className="border border-sand-200 bg-sand-50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sand-500"
-                            >
-                              {topic}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-
                       <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-clay-700">
                         {t.courses.chapters(count)}
                       </p>

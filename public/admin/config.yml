@@ -36,12 +36,6 @@ collections:
         widget: text
         i18n: true
         hint: Shown in the course list. One or two sentences is enough.
-      - name: topik
-        label: Topics
-        widget: list
-        required: false
-        i18n: true
-        hint: Keywords shown as small labels. Press Enter to add one.
       - name: urutan
         label: Display Order
         widget: number
