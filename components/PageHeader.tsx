@@ -8,7 +8,7 @@ export default function PageHeader({
   eyebrow?: string;
 }) {
   return (
-    <div className="mx-auto max-w-6xl px-7 pb-10 pt-12 sm:pt-16">
+    <div className="mx-auto max-w-6xl px-7 pb-5 pt-12 sm:pt-16">
       {eyebrow ? (
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-clay-700">
           {eyebrow}

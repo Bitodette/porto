@@ -40,7 +40,7 @@ export const ui = {
     },
     research: {
       title: "Research",
-      count: (count: number) => `${count} project${count === 1 ? "" : "s"}`,
+      count: (count: number) => `${count} research${count === 1 ? "" : "s"}`,
       details: "Read more",
       link: "Visit link",
       empty: "No research projects have been added yet.",
