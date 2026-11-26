@@ -256,3 +256,47 @@ singletons:
         fields:
           - { name: label, label: Label, widget: string }
           - { name: url, label: URL, widget: string }
+      - name: pekerjaan
+        label: Employment History
+        widget: list
+        required: false
+        i18n: true
+        hint: Current and previous academic positions. Drag to reorder.
+        fields:
+          - name: judul
+            label: Position
+            widget: string
+          - name: institusi
+            label: Institution
+            widget: string
+          - name: periode
+            label: Period
+            widget: string
+            required: false
+            hint: For example — 2019–present.
+          - name: keterangan
+            label: Description
+            widget: text
+            required: false
+      - name: pendidikan
+        label: Education
+        widget: list
+        required: false
+        i18n: true
+        hint: Degrees, newest first. Drag to reorder.
+        fields:
+          - name: judul
+            label: Degree
+            widget: string
+          - name: institusi
+            label: Institution
+            widget: string
+          - name: periode
+            label: Period
+            widget: string
+            required: false
+            hint: For example — 2015–2017.
+          - name: keterangan
+            label: Description
+            widget: text
+            required: false

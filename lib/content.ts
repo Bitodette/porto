@@ -6,6 +6,13 @@ export type Lang = "en" | "id";
 
 export type Link = { label: string; url: string };
 
+export type HistoryItem = {
+  judul: string;
+  institusi?: string;
+  periode?: string;
+  keterangan?: string;
+};
+
 export type Settings = {
   nama: string;
   gelar?: string;
@@ -16,6 +23,8 @@ export type Settings = {
   foto?: string;
   cv?: string;
   tautan?: Link[];
+  pekerjaan?: HistoryItem[];
+  pendidikan?: HistoryItem[];
 };
 
 type BaseEntry = { slug: string; body: string };

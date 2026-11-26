@@ -13,3 +13,15 @@ tautan:
     url: https://sinta.kemdikbud.go.id/
   - label: LinkedIn
     url: https://www.linkedin.com/
+pekerjaan:
+  - judul: Lecturer, Information Systems Department
+    institusi: Example University
+    periode: 2019–present
+    keterangan: Teaching information systems, data management, and research methods.
+pendidikan:
+  - judul: M.Kom. in Information Systems
+    institusi: Example University
+    periode: 2015–2017
+  - judul: S.Kom. in Information Systems
+    institusi: Example University
+    periode: 2011–2015

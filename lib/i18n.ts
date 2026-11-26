@@ -17,6 +17,10 @@ export const ui = {
       recent: "Recent activities",
       explore: "Explore",
       sections: "Sections",
+      profile: "Profile",
+      history: "Academic history",
+      employment: "Current employment",
+      education: "Education",
       viewAll: "View all",
       cards: {
         courses: "Courses and materials",
@@ -83,6 +87,10 @@ export const ui = {
       recent: "Aktivitas terbaru",
       explore: "Jelajahi",
       sections: "Bagian",
+      profile: "Profil",
+      history: "Riwayat akademik",
+      employment: "Pekerjaan saat ini",
+      education: "Pendidikan",
       viewAll: "Lihat semua",
       cards: {
         courses: "Mata kuliah dan materi",

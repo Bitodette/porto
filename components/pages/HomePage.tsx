@@ -58,6 +58,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
     },
   ];
 
+  const history = [
+    { title: t.home.employment, items: settings.pekerjaan ?? [] },
+    { title: t.home.education, items: settings.pendidikan ?? [] },
+  ].filter((group) => group.items.length > 0);
+
   return (
     <main>
       <section className="mx-auto max-w-6xl px-7 pb-16 pt-10 sm:pb-20 sm:pt-16">
@@ -162,6 +167,51 @@ export default function HomePage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      {history.length ? (
+        <section className="mx-auto max-w-6xl px-7 pb-16 sm:pb-20">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-clay-700">
+            {t.home.profile}
+          </p>
+          <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-sand-900">
+            {t.home.history}
+          </h2>
+
+          <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16">
+            {history.map((group) => (
+              <div key={group.title}>
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-sand-500">
+                  {group.title}
+                </h3>
+                <ul className="mt-4 border-t border-sand-300/70">
+                  {group.items.map((item) => (
+                    <li
+                      key={`${item.judul}-${item.institusi ?? ""}-${item.periode ?? ""}`}
+                      className="border-b border-sand-300/70 py-5"
+                    >
+                      <p className="font-serif text-xl font-medium tracking-tight text-sand-900">
+                        {item.judul}
+                      </p>
+                      {item.institusi || item.periode ? (
+                        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-sand-500">
+                          {[item.institusi, item.periode]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
+                      ) : null}
+                      {item.keterangan ? (
+                        <p className="mt-2 max-w-md text-sm leading-relaxed text-sand-600">
+                          {item.keterangan}
+                        </p>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="border-y border-sand-200 bg-tint">
         <div className="mx-auto max-w-6xl px-7 py-14">
