@@ -64,7 +64,10 @@ export default function IdLayout({ children }: { children: React.ReactNode }) {
       className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-sand-100 font-sans text-sand-900 antialiased">
-        <SiteHeader lang="id" name={settings.nama} />
+        <SiteHeader
+          lang="id"
+          name={settings.nama_navbar || settings.nama}
+        />
         <div className="flex-1">{children}</div>
         <SiteFooter lang="id" name={settings.nama} email={settings.email} />
       </body>

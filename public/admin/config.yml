@@ -216,6 +216,18 @@ singletons:
         label: Full Name
         widget: string
         i18n: duplicate
+      - name: nama_navbar
+        label: Navbar Name
+        widget: string
+        required: false
+        i18n: duplicate
+        hint: Short name for the top navigation. Leave empty to use the full name.
+      - name: nama_sorot
+        label: Name Highlight
+        widget: string
+        required: false
+        i18n: duplicate
+        hint: The part of the full name shown in the accent color. Leave empty to highlight the last word.
       - name: gelar
         label: Academic Title
         widget: string

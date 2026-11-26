@@ -15,6 +15,8 @@ export type HistoryItem = {
 
 export type Settings = {
   nama: string;
+  nama_navbar?: string;
+  nama_sorot?: string;
   gelar?: string;
   jabatan?: string;
   institusi?: string;

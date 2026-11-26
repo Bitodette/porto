@@ -17,14 +17,36 @@ import {
 } from "@/lib/content";
 import { ui } from "@/lib/i18n";
 
+function splitName(name: string, highlight?: string) {
+  const target = highlight?.trim();
+  const at = target ? name.toLowerCase().indexOf(target.toLowerCase()) : -1;
+
+  if (target && at >= 0) {
+    return [
+      name.slice(0, at),
+      name.slice(at, at + target.length),
+      name.slice(at + target.length),
+    ] as const;
+  }
+
+  const trimmed = name.trim();
+  const cut = trimmed.lastIndexOf(" ");
+
+  return cut > 0
+    ? [trimmed.slice(0, cut + 1), trimmed.slice(cut + 1), ""] as const
+    : ["", trimmed, ""] as const;
+}
+
 export default function HomePage({ lang }: { lang: Lang }) {
   const t = ui[lang];
   const settings = getSettings(lang);
   const activities = getActivities(lang).slice(0, 3);
   const base = lang === "en" ? "" : "/id";
   const nameParts = settings.nama.trim().split(/\s+/).filter(Boolean);
-  const firstName = nameParts.slice(0, -1).join(" ");
-  const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : "";
+  const [nameBefore, nameMark, nameAfter] = splitName(
+    settings.nama,
+    settings.nama_sorot,
+  );
   const initials =
     nameParts
       .slice(0, 2)
@@ -74,12 +96,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
                   (lang === "en" ? "Academic Portfolio" : "Portofolio Akademik")}
               </p>
               <h1 className="mt-4 max-w-3xl font-serif text-[clamp(2rem,10vw,3rem)] font-medium leading-[0.95] tracking-tight text-sand-900 sm:mt-5 sm:text-7xl lg:text-8xl">
-                {firstName ? `${firstName} ` : ""}
-                {lastName ? (
-                  <span className="text-clay-600">{lastName}</span>
-                ) : (
-                  settings.nama
-                )}
+                {nameBefore}
+                {nameMark ? (
+                  <span className="text-clay-600">{nameMark}</span>
+                ) : null}
+                {nameAfter}
               </h1>
             </div>
 

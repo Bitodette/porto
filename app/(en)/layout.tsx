@@ -29,7 +29,7 @@ export default function EnLayout({ children }: { children: React.ReactNode }) {
       <body className="flex min-h-screen flex-col bg-sand-100 font-sans text-sand-900 antialiased">
         <SiteHeader
           lang="en"
-          name={settings.nama}
+          name={settings.nama_navbar || settings.nama}
           showId={settings.aktifkan_id !== false}
         />
         <div className="flex-1">{children}</div>
