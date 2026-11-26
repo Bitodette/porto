@@ -165,23 +165,22 @@ export default function HomePage({ lang }: { lang: Lang }) {
             ) : null}
           </div>
 
-          <div className="absolute right-0 top-0 w-16 md:relative md:w-full md:max-w-[17rem] md:justify-self-end">
+          <div className="absolute right-0 top-0 w-16 md:relative md:w-full md:max-w-65 md:justify-self-end">
             <div
               aria-hidden
               className="absolute -left-2 -top-2 h-full w-full border border-sand-300 sm:-left-3 sm:-top-3"
             />
             {settings.foto ? (
-              <div className="relative aspect-[4/5] overflow-hidden bg-tint">
+              <div className="relative aspect-4/5 overflow-hidden bg-tint">
                 <Image
                   src={settings.foto}
                   alt={settings.nama}
                   fill
                   sizes="(min-width: 768px) 272px, 64px"
-                  className="object-cover grayscale-[0.55]"
                 />
               </div>
             ) : (
-              <div className="relative flex aspect-[4/5] items-center justify-center bg-tint font-serif text-xl text-clay-700 sm:text-6xl">
+              <div className="relative flex aspect-4/5 items-center justify-center bg-tint font-serif text-xl text-clay-700 sm:text-6xl">
                 {initials}
               </div>
             )}
