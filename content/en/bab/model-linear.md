@@ -15,7 +15,7 @@ A linear program has three parts:
 
 ## Example
 
-<figure><a href="https://google.com"><img src="/media/IMG_20231208_162020_099.jpg" alt="test" title="tes"></a><figcaption>Partial views lead to wrong conclusions. The whole system is needed to understand the elephant</figcaption></figure>
+<figure><a href="https://google.com"><img src="/media/IMG_20231208_162020_099.jpg" alt="test" title="tes"></a><figcaption>Test Caption Image</figcaption></figure>
 
 A workshop produces two products. Each product needs a different amount of labor and material, and the workshop has limited hours and stock. The goal is to choose production quantities that maximize contribution while staying within those limits.
 
