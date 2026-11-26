@@ -8,7 +8,15 @@ import { ui } from "@/lib/i18n";
 const withTrailingSlash = (path: string) =>
   path === "/" ? "/" : `${path.replace(/\/+$/, "")}/`;
 
-export default function SiteHeader({ lang, name }: { lang: Lang; name: string }) {
+export default function SiteHeader({
+  lang,
+  name,
+  showId = true,
+}: {
+  lang: Lang;
+  name: string;
+  showId?: boolean;
+}) {
   const pathname = usePathname() || "/";
   const t = ui[lang];
   const base = lang === "en" ? "" : "/id";
@@ -65,31 +73,33 @@ export default function SiteHeader({ lang, name }: { lang: Lang; name: string })
           </ul>
         </nav>
 
-        <div className="order-2 ml-auto flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] sm:order-3">
-          <Link
-            href={lang === "en" ? here : otherHref}
-            aria-current={lang === "en" ? "true" : undefined}
-            className={
-              lang === "en"
-                ? "text-clay-700"
-                : "text-sand-500 transition-colors hover:text-clay-700"
-            }
-          >
-            EN
-          </Link>
-          <span className="text-sand-300">/</span>
-          <Link
-            href={lang === "id" ? here : otherHref}
-            aria-current={lang === "id" ? "true" : undefined}
-            className={
-              lang === "id"
-                ? "text-clay-700"
-                : "text-sand-500 transition-colors hover:text-clay-700"
-            }
-          >
-            ID
-          </Link>
-        </div>
+        {showId ? (
+          <div className="order-2 ml-auto flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] sm:order-3">
+            <Link
+              href={lang === "en" ? here : otherHref}
+              aria-current={lang === "en" ? "true" : undefined}
+              className={
+                lang === "en"
+                  ? "text-clay-700"
+                  : "text-sand-500 transition-colors hover:text-clay-700"
+              }
+            >
+              EN
+            </Link>
+            <span className="text-sand-300">/</span>
+            <Link
+              href={lang === "id" ? here : otherHref}
+              aria-current={lang === "id" ? "true" : undefined}
+              className={
+                lang === "id"
+                  ? "text-clay-700"
+                  : "text-sand-500 transition-colors hover:text-clay-700"
+              }
+            >
+              ID
+            </Link>
+          </div>
+        ) : null}
       </div>
     </header>
   );

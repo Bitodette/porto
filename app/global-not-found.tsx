@@ -25,7 +25,11 @@ export default function GlobalNotFound() {
       className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-sand-100 font-sans text-sand-900 antialiased">
-        <SiteHeader lang="en" name={settings.nama} />
+        <SiteHeader
+          lang="en"
+          name={settings.nama}
+          showId={settings.aktifkan_id !== false}
+        />
         <div className="flex-1">
           <NotFoundPage lang="en" />
         </div>

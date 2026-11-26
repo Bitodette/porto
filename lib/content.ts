@@ -25,6 +25,7 @@ export type Settings = {
   tautan?: Link[];
   pekerjaan?: HistoryItem[];
   pendidikan?: HistoryItem[];
+  aktifkan_id?: boolean;
 };
 
 type BaseEntry = { slug: string; body: string };

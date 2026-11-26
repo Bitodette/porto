@@ -205,6 +205,13 @@ singletons:
     file: content/{{locale}}/pengaturan.yml
     i18n: true
     fields:
+      - name: aktifkan_id
+        label: Enable Indonesian Version
+        widget: boolean
+        required: false
+        default: true
+        i18n: false
+        hint: Turn off to hide the language switch and replace all Indonesian pages with a notice. Only editable on the English version.
       - name: nama
         label: Full Name
         widget: string
@@ -266,18 +273,22 @@ singletons:
           - name: judul
             label: Position
             widget: string
+            i18n: true
           - name: institusi
             label: Institution
             widget: string
+            i18n: true
           - name: periode
             label: Period
             widget: string
             required: false
+            i18n: true
             hint: For example — 2019–present.
           - name: keterangan
             label: Description
             widget: text
             required: false
+            i18n: true
       - name: pendidikan
         label: Education
         widget: list
@@ -288,15 +299,19 @@ singletons:
           - name: judul
             label: Degree
             widget: string
+            i18n: true
           - name: institusi
             label: Institution
             widget: string
+            i18n: true
           - name: periode
             label: Period
             widget: string
             required: false
+            i18n: true
             hint: For example — 2015–2017.
           - name: keterangan
             label: Description
             widget: text
             required: false
+            i18n: true

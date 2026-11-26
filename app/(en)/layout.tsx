@@ -27,7 +27,11 @@ export default function EnLayout({ children }: { children: React.ReactNode }) {
       className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-sand-100 font-sans text-sand-900 antialiased">
-        <SiteHeader lang="en" name={settings.nama} />
+        <SiteHeader
+          lang="en"
+          name={settings.nama}
+          showId={settings.aktifkan_id !== false}
+        />
         <div className="flex-1">{children}</div>
         <SiteFooter lang="en" name={settings.nama} email={settings.email} />
       </body>
