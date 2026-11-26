@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
-    <title>Sveltia CMS</title>
+    <title>Porto CMS</title>
+    <script>
+      // Sveltia follows the browser language unless a preference is stored.
+      // Default the CMS UI to English for first-time users; they can still change it in Settings.
+      try {
+        var key = "sveltia-cms.prefs";
+        var prefs = JSON.parse(localStorage.getItem(key) || "{}");
+        if (!prefs.locale || prefs.locale === "auto") {
+          prefs.locale = "en-US";
+          localStorage.setItem(key, JSON.stringify(prefs));
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>

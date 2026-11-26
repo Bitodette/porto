@@ -6,203 +6,253 @@ backend:
   branch: main
   base_url: https://sveltia-cms-auth.farriiedd.workers.dev
 
+app_title: Porto CMS
+
 media_folder: public/media
 public_folder: /media
 
+i18n:
+  structure: multiple_folders
+  locales: [en, id]
+  default_locale: en
+  omit_default_locale_from_file_path: false
+  initial_locales: all
+
 collections:
   - name: mata-kuliah
-    label: Mata Kuliah
-    label_singular: Mata Kuliah
-    folder: content/mata-kuliah
+    label: Courses
+    label_singular: Course
+    folder: content/{{locale}}/mata-kuliah
+    i18n: true
     create: true
     identifier_field: judul
     fields:
       - name: judul
-        label: Judul Mata Kuliah
+        label: Course Title
         widget: string
+        i18n: true
       - name: deskripsi
-        label: Deskripsi Singkat
+        label: Short Description
         widget: text
-        hint: Tampil di daftar mata kuliah. Cukup 1–2 kalimat.
+        i18n: true
+        hint: Shown in the course list. One or two sentences is enough.
       - name: topik
-        label: Topik
+        label: Topics
         widget: list
         required: false
-        hint: Kata kunci yang tampil sebagai label kecil. Tekan Enter untuk menambah.
+        i18n: true
+        hint: Keywords shown as small labels. Press Enter to add one.
       - name: urutan
-        label: Urutan Tampil
+        label: Display Order
         widget: number
         value_type: int
         default: 10
-        hint: Angka kecil tampil lebih dulu. Pakai kelipatan 10 (10, 20, 30) agar mudah disisipi.
+        i18n: duplicate
+        hint: Lower numbers appear first. Use steps of 10 (10, 20, 30) to leave room.
       - name: body
-        label: Deskripsi Lengkap
+        label: Full Description
         widget: markdown
         required: false
-        hint: Boleh dikosongkan.
+        i18n: true
+        hint: Optional.
 
   - name: bab
-    label: Bab / Materi
-    label_singular: Bab
-    folder: content/bab
+    label: Chapters / Materials
+    label_singular: Chapter
+    folder: content/{{locale}}/bab
+    i18n: true
     create: true
     identifier_field: judul
     fields:
       - name: judul
-        label: Judul Bab
+        label: Chapter Title
         widget: string
+        i18n: true
       - name: mata_kuliah
-        label: Mata Kuliah
+        label: Course
         widget: relation
         collection: mata-kuliah
         search_fields: [judul]
         display_fields: [judul]
-        hint: Pilih mata kuliah tempat bab ini ditampilkan.
+        i18n: duplicate
+        hint: Choose the course where this chapter appears.
       - name: ringkasan
-        label: Ringkasan
+        label: Summary
         widget: text
-        hint: Tampil di daftar bab. Cukup 1–2 kalimat.
+        i18n: true
+        hint: Shown in the chapter list. One or two sentences is enough.
       - name: urutan
-        label: Urutan Tampil
+        label: Display Order
         widget: number
         value_type: int
         default: 10
-        hint: Angka kecil tampil lebih dulu. Pakai kelipatan 10 (10, 20, 30).
+        i18n: duplicate
+        hint: Lower numbers appear first. Use steps of 10 (10, 20, 30).
       - name: body
-        label: Isi Bab
+        label: Chapter Content
         widget: markdown
+        i18n: true
 
   - name: riset
-    label: Riset
-    label_singular: Riset
-    folder: content/riset
+    label: Research
+    label_singular: Research Project
+    folder: content/{{locale}}/riset
+    i18n: true
     create: true
     identifier_field: judul
     fields:
       - name: judul
-        label: Judul Riset
+        label: Research Title
         widget: string
+        i18n: true
       - name: tahun
-        label: Tahun
+        label: Year
         widget: number
         value_type: int
         min: 1900
         max: 2100
         required: false
+        i18n: duplicate
       - name: ringkasan
-        label: Ringkasan
+        label: Summary
         widget: text
-        hint: Tampil di daftar riset. Cukup 1–2 kalimat.
+        i18n: true
+        hint: Shown in the research list. One or two sentences is enough.
       - name: tautan
-        label: Tautan
+        label: Link
         widget: string
         required: false
-        hint: URL halaman atau publikasi terkait, jika ada.
+        i18n: duplicate
+        hint: URL of a related page or publication, if any.
       - name: body
-        label: Penjelasan Lengkap
+        label: Full Description
         widget: markdown
         required: false
+        i18n: true
 
   - name: publikasi
-    label: Publikasi
-    label_singular: Publikasi
-    folder: content/publikasi
+    label: Publications
+    label_singular: Publication
+    folder: content/{{locale}}/publikasi
+    i18n: true
     create: true
     identifier_field: judul
     fields:
       - name: judul
-        label: Judul Publikasi
+        label: Publication Title
         widget: string
+        i18n: true
       - name: penulis
-        label: Penulis
+        label: Authors
         widget: string
-        hint: Pisahkan nama penulis dengan koma.
+        i18n: duplicate
+        hint: Separate author names with commas.
       - name: tahun
-        label: Tahun
+        label: Year
         widget: number
         value_type: int
         min: 1900
         max: 2100
+        i18n: duplicate
       - name: wadah
-        label: Jurnal / Konferensi / Penerbit
+        label: Journal / Conference / Publisher
         widget: string
         required: false
+        i18n: duplicate
       - name: tautan
-        label: Tautan
+        label: Link
         widget: string
         required: false
-        hint: URL DOI atau halaman publikasi, jika ada.
+        i18n: duplicate
+        hint: DOI or publication page URL, if any.
       - name: body
-        label: Abstrak
+        label: Abstract
         widget: markdown
         required: false
+        i18n: true
 
   - name: aktivitas
-    label: Aktivitas
-    label_singular: Aktivitas
-    folder: content/aktivitas
+    label: Activities
+    label_singular: Activity
+    folder: content/{{locale}}/aktivitas
+    i18n: true
     create: true
     identifier_field: judul
     fields:
       - name: judul
-        label: Judul Aktivitas
+        label: Activity Title
         widget: string
+        i18n: true
       - name: tanggal
-        label: Tanggal
+        label: Date
         widget: datetime
         type: date
+        i18n: duplicate
       - name: ringkasan
-        label: Ringkasan
+        label: Summary
         widget: text
-        hint: Tampil di daftar aktivitas. Cukup 1–2 kalimat.
+        i18n: true
+        hint: Shown in the activity list. One or two sentences is enough.
       - name: body
-        label: Penjelasan Lengkap
+        label: Full Description
         widget: markdown
         required: false
+        i18n: true
 
 singletons:
   - name: pengaturan
-    label: Pengaturan Situs
-    file: content/pengaturan.yml
+    label: Site Settings
+    file: content/{{locale}}/pengaturan.yml
+    i18n: true
     fields:
       - name: nama
-        label: Nama Lengkap
+        label: Full Name
         widget: string
+        i18n: duplicate
       - name: gelar
-        label: Gelar
+        label: Academic Title
         widget: string
         required: false
-        hint: Contoh — S.Kom., M.Kom.
+        i18n: duplicate
+        hint: For example — S.Kom., M.Kom.
       - name: jabatan
-        label: Jabatan
+        label: Position
         widget: string
         required: false
+        i18n: true
+        hint: For example — Lecturer.
       - name: institusi
-        label: Institusi
+        label: Institution
         widget: string
         required: false
+        i18n: true
       - name: bio
-        label: Bio Singkat
+        label: Short Bio
         widget: text
         required: false
+        i18n: true
       - name: email
         label: Email
         widget: string
         required: false
+        i18n: duplicate
       - name: foto
-        label: Foto
+        label: Photo
         widget: image
         required: false
+        i18n: duplicate
       - name: cv
-        label: Berkas CV (PDF)
+        label: CV File (PDF)
         widget: file
         required: false
-        hint: Unggah PDF. Ukuran disarankan di bawah 1 MB.
+        i18n: duplicate
+        hint: Upload a PDF. Keep it under 1 MB if possible.
       - name: tautan
-        label: Tautan
+        label: Links
         widget: list
         required: false
-        hint: Contoh — Google Scholar, SINTA, LinkedIn.
+        i18n: duplicate
+        hint: For example — Google Scholar, SINTA, LinkedIn.
         fields:
           - { name: label, label: Label, widget: string }
           - { name: url, label: URL, widget: string }

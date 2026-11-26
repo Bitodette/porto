@@ -1,0 +1,15 @@
+nama: Andi Pratama
+gelar: S.Kom., M.Kom.
+jabatan: Dosen
+institusi: Universitas Contoh
+bio: Dosen dan peneliti di bidang sistem informasi, dengan fokus pada pengelolaan data, interaksi manusia dan komputer, serta pemanfaatan teknologi untuk mendukung keputusan yang lebih baik. Saya senang mengubah gagasan rumit menjadi materi yang praktis dan riset yang bermanfaat.
+email: andi.pratama@example.ac.id
+foto: /media/pas foto.png
+cv: /media/CV_foto.pdf
+tautan:
+  - label: Google Scholar
+    url: https://scholar.google.com/
+  - label: SINTA
+    url: https://sinta.kemdikbud.go.id/
+  - label: LinkedIn
+    url: https://www.linkedin.com/

@@ -1,0 +1,15 @@
+nama: Andi Pratama
+gelar: S.Kom., M.Kom.
+jabatan: Lecturer
+institusi: Example University
+bio: A lecturer and researcher in information systems, focusing on data management, human-computer interaction, and the use of technology to support better decisions. I enjoy turning complex ideas into practical lessons and useful research.
+email: andi.pratama@example.ac.id
+foto: /media/pas foto.png
+cv: /media/CV_foto.pdf
+tautan:
+  - label: Google Scholar
+    url: https://scholar.google.com/
+  - label: SINTA
+    url: https://sinta.kemdikbud.go.id/
+  - label: LinkedIn
+    url: https://www.linkedin.com/
