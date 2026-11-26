@@ -1,3 +1,4 @@
+import { ChevronLeftIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "@/components/Markdown";
@@ -16,61 +17,76 @@ export default function CoursePage({ lang, slug }: { lang: Lang; slug: string })
 
   return (
     <main>
-      <div className="mx-auto max-w-5xl px-5 pb-10 pt-14 sm:px-8 sm:pt-20">
+      <div className="mx-auto max-w-6xl px-7 pt-10">
         <Link
           href={`${base}/courses/`}
-          className="text-sm font-medium text-clay-800 underline-offset-4 hover:underline"
+          className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-sand-500 transition-colors hover:text-clay-700"
         >
-          ← {t.courses.back}
+          <ChevronLeftIcon className="size-3.5 transition-transform group-hover:-translate-x-1" />
+          {t.courses.back}
         </Link>
-        <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight text-sand-900 sm:text-5xl">
-          {course.judul}
-        </h1>
-        {course.deskripsi ? (
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-sand-600">
-            {course.deskripsi}
+
+        <div className="mt-6 border-t border-sand-200 pt-10">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-clay-700">
+            {t.nav.courses}
           </p>
-        ) : null}
+          <h1 className="mt-3 max-w-3xl font-serif text-5xl font-medium tracking-tight text-sand-900 sm:text-6xl">
+            {course.judul}
+          </h1>
+          {course.deskripsi ? (
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-sand-600">
+              {course.deskripsi}
+            </p>
+          ) : null}
 
-        {course.topik?.length ? (
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {course.topik.map((topic) => (
-              <li
-                key={topic}
-                className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-medium text-sand-600"
-              >
-                {topic}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+          {course.topik?.length ? (
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {course.topik.map((topic) => (
+                <li
+                  key={topic}
+                  className="border border-sand-200 bg-sand-50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sand-500"
+                >
+                  {topic}
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
-        {course.body ? (
-          <div className="mt-8 max-w-2xl">
-            <Markdown>{course.body}</Markdown>
-          </div>
-        ) : null}
+          {course.body ? (
+            <div className="mt-9 max-w-3xl">
+              <Markdown>{course.body}</Markdown>
+            </div>
+          ) : null}
+        </div>
       </div>
 
-      <div className="mx-auto max-w-5xl px-5 pb-20 sm:px-8">
-        <div className="max-w-3xl">
+      <div className="mx-auto max-w-6xl px-7 pb-20 pt-12">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-clay-700">
+          {t.courses.chapters(chapters.length)}
+        </p>
+
+        <div className="mt-5">
           {chapters.length ? (
             chapters.map((chapter, index) => (
               <section
                 key={chapter.slug}
-                className="border-t border-sand-200 py-8 first:border-t-0 first:pt-0"
+                className="grid gap-3 border-t border-sand-200 py-10 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-8"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-clay-800">
-                  {t.courses.chapter} {index + 1}
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-clay-700">
+                  {t.courses.chapter} {String(index + 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-sand-900">
-                  {chapter.judul}
-                </h2>
-                {chapter.ringkasan ? (
-                  <p className="mt-2 text-sand-600">{chapter.ringkasan}</p>
-                ) : null}
-                <div className="mt-5">
-                  <Markdown>{chapter.body}</Markdown>
+                <div className="max-w-3xl">
+                  <h2 className="font-serif text-2xl font-medium tracking-tight text-sand-900 sm:text-3xl">
+                    {chapter.judul}
+                  </h2>
+                  {chapter.ringkasan ? (
+                    <p className="mt-2 leading-relaxed text-sand-600">
+                      {chapter.ringkasan}
+                    </p>
+                  ) : null}
+                  <div className="mt-5">
+                    <Markdown>{chapter.body}</Markdown>
+                  </div>
                 </div>
               </section>
             ))

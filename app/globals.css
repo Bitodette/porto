@@ -1,32 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
-    Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
-  --color-sand-50: #fdfaf3;
-  --color-sand-100: #f6efe2;
-  --color-sand-200: #eadbc5;
-  --color-sand-300: #d9c4a7;
-  --color-sand-400: #b8a183;
-  --color-sand-500: #7a6752;
-  --color-sand-600: #6a5743;
-  --color-sand-700: #51412f;
-  --color-sand-800: #3c2f21;
-  --color-sand-900: #2b2016;
-  --color-sand-950: #1d150d;
+  --color-sand-50: #ffffff;
+  --color-sand-100: #faf9f5;
+  --color-sand-200: #e2ddd0;
+  --color-sand-300: #d5cfc0;
+  --color-sand-400: #b5ad99;
+  --color-sand-500: #6b675a;
+  --color-sand-600: #4b463d;
+  --color-sand-700: #33302a;
+  --color-sand-800: #22211d;
+  --color-sand-900: #141412;
+  --color-sand-950: #0a0a09;
 
-  --color-clay-50: #fbf5ed;
-  --color-clay-100: #f4e4d3;
-  --color-clay-200: #e8cbb0;
-  --color-clay-300: #d8a87f;
-  --color-clay-400: #c48658;
-  --color-clay-500: #ad6d42;
-  --color-clay-600: #915734;
-  --color-clay-700: #76452a;
-  --color-clay-800: #623b26;
-  --color-clay-900: #4b2d1e;
-  --color-clay-950: #2f1b11;
+  --color-clay-50: #fbf2ec;
+  --color-clay-100: #f7e4d8;
+  --color-clay-200: #f3dccd;
+  --color-clay-300: #e7bfa8;
+  --color-clay-400: #d98f6f;
+  --color-clay-500: #cc7350;
+  --color-clay-600: #c15f3c;
+  --color-clay-700: #a04d30;
+  --color-clay-800: #8a3f28;
+  --color-clay-900: #7a3922;
+  --color-clay-950: #5f2b19;
+
+  --color-tint: #f2ece2;
+  --color-ghost: #eae3d5;
 }
 
 @layer base {
@@ -35,26 +39,35 @@
     background-color: var(--color-sand-100);
   }
 
+  body {
+    font-family: var(--font-sans);
+  }
+
   ::selection {
     @apply bg-clay-200 text-clay-950;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay-700);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
   .markdown {
-    @apply text-sand-700;
+    @apply leading-relaxed text-sand-600;
   }
 
   .markdown > * + * {
-    @apply mt-4;
+    @apply mt-5;
   }
 
   .markdown h2 {
-    @apply mt-8 font-serif text-2xl font-semibold tracking-tight text-sand-900;
+    @apply mt-10 font-serif text-2xl font-medium tracking-tight text-sand-900;
   }
 
   .markdown h3 {
-    @apply mt-6 font-serif text-xl font-semibold tracking-tight text-sand-900;
+    @apply mt-8 font-serif text-xl font-medium tracking-tight text-sand-900;
   }
 
   .markdown p {
@@ -62,15 +75,15 @@
   }
 
   .markdown ul {
-    @apply list-disc space-y-1 pl-5;
+    @apply list-disc space-y-1.5 pl-5 marker:text-clay-700;
   }
 
   .markdown ol {
-    @apply list-decimal space-y-1 pl-5;
+    @apply list-decimal space-y-1.5 pl-5 marker:font-mono marker:text-sm marker:text-clay-700;
   }
 
   .markdown a {
-    @apply text-clay-800 underline underline-offset-4;
+    @apply text-clay-700 underline decoration-clay-700/40 underline-offset-4 transition-colors hover:text-clay-900 hover:decoration-clay-900;
   }
 
   .markdown strong {
@@ -78,15 +91,15 @@
   }
 
   .markdown blockquote {
-    @apply border-l-2 border-sand-300 pl-4 italic text-sand-600;
+    @apply border-l-2 border-clay-300 pl-5 font-serif text-xl italic text-sand-600;
   }
 
   .markdown code {
-    @apply rounded bg-sand-200 px-1 py-0.5 text-sm text-sand-800;
+    @apply rounded bg-tint px-1.5 py-0.5 font-mono text-[0.85em] text-sand-800;
   }
 
   .markdown pre {
-    @apply overflow-x-auto rounded-xl bg-sand-900 p-4 text-sm text-sand-100;
+    @apply overflow-x-auto rounded-lg bg-sand-900 p-5 text-sm text-sand-100;
   }
 
   .markdown pre code {
@@ -94,6 +107,6 @@
   }
 
   .markdown hr {
-    @apply my-8 border-sand-200;
+    @apply my-10 border-sand-200;
   }
 }

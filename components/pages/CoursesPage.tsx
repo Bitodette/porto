@@ -1,3 +1,4 @@
+import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import type { Lang } from "@/lib/content";
@@ -12,12 +13,16 @@ export default function CoursesPage({ lang }: { lang: Lang }) {
 
   return (
     <main>
-      <PageHeader title={t.courses.title} intro={t.courses.intro} />
+      <PageHeader
+        title={t.courses.title}
+        intro={t.courses.intro}
+        eyebrow={t.courses.count(courses.length)}
+      />
 
-      <div className="mx-auto max-w-5xl px-5 pb-20 sm:px-8">
+      <div className="mx-auto max-w-6xl px-7 pb-20">
         {courses.length ? (
-          <ul className="grid gap-5 sm:grid-cols-2">
-            {courses.map((course) => {
+          <ul className="border-b border-sand-200">
+            {courses.map((course, index) => {
               const count = chapters.filter(
                 (chapter) => chapter.mata_kuliah === course.slug,
               ).length;
@@ -26,33 +31,41 @@ export default function CoursesPage({ lang }: { lang: Lang }) {
                 <li key={course.slug}>
                   <Link
                     href={`${base}/courses/${course.slug}/`}
-                    className="group flex h-full flex-col rounded-2xl border border-sand-200 bg-sand-50 p-6 transition hover:-translate-y-0.5 hover:border-clay-700/30 hover:shadow-md"
+                    className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 border-t border-sand-200 px-2 py-8 transition-colors hover:bg-tint sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:px-4"
                   >
-                    <h2 className="font-serif text-xl font-semibold tracking-tight text-sand-900">
-                      {course.judul}
-                    </h2>
-                    {course.deskripsi ? (
-                      <p className="mt-3 text-sm leading-relaxed text-sand-600">
-                        {course.deskripsi}
+                    <span className="hidden pt-2 font-mono text-xs text-sand-500 sm:block">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <div>
+                      <h2 className="font-serif text-3xl font-medium tracking-tight text-sand-900 transition-colors group-hover:text-clay-700">
+                        {course.judul}
+                      </h2>
+                      {course.deskripsi ? (
+                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-sand-600">
+                          {course.deskripsi}
+                        </p>
+                      ) : null}
+
+                      {course.topik?.length ? (
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                          {course.topik.map((topic) => (
+                            <li
+                              key={topic}
+                              className="border border-sand-200 bg-sand-50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sand-500"
+                            >
+                              {topic}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+
+                      <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-clay-700">
+                        {t.courses.chapters(count)}
                       </p>
-                    ) : null}
+                    </div>
 
-                    {course.topik?.length ? (
-                      <ul className="mt-4 flex flex-wrap gap-2">
-                        {course.topik.map((topic) => (
-                          <li
-                            key={topic}
-                            className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-medium text-sand-600"
-                          >
-                            {topic}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-
-                    <p className="mt-auto pt-5 text-xs font-semibold uppercase tracking-wide text-clay-800">
-                      {t.courses.chapters(count)} →
-                    </p>
+                    <ChevronRightIcon className="mt-2 size-5 text-sand-500 transition-all group-hover:translate-x-1 group-hover:text-clay-700" />
                   </Link>
                 </li>
               );

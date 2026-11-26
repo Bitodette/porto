@@ -24,11 +24,11 @@ export default function SiteHeader({ lang, name }: { lang: Lang; name: string })
     lang === "en" ? (here === "/" ? "/id/" : `/id${here}`) : here.replace(/^\/id/, "") || "/";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200/80 bg-sand-100/90 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4 sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-sand-200 bg-sand-100/85 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-3 px-7 py-4">
         <Link
           href={`${base}/`}
-          className="font-serif text-lg font-semibold tracking-tight text-sand-900"
+          className="font-serif text-2xl tracking-tight text-sand-900 transition-colors hover:text-clay-700"
         >
           {name || "Portfolio"}
         </Link>
@@ -37,21 +37,24 @@ export default function SiteHeader({ lang, name }: { lang: Lang; name: string })
           aria-label={lang === "en" ? "Main navigation" : "Navigasi utama"}
           className="order-3 w-full sm:order-2 sm:w-auto sm:flex-1"
         >
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+          <ul className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] sm:gap-x-6 sm:text-[11px] sm:tracking-[0.16em]">
             {links.map((link) => {
               const active =
                 here === link.href ||
                 (link.href !== `${base}/` && here.startsWith(link.href));
 
               return (
-                <li key={link.href}>
+                <li
+                  key={link.href}
+                  className={link.href === `${base}/` ? "hidden sm:block" : undefined}
+                >
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`transition-colors hover:text-clay-800 ${
+                    className={`transition-colors ${
                       active
-                        ? "font-medium text-clay-800"
-                        : "text-sand-600"
+                        ? "text-clay-700 underline decoration-clay-700/40 underline-offset-[6px]"
+                        : "text-sand-500 hover:text-clay-700"
                     }`}
                   >
                     {link.label}
@@ -62,14 +65,14 @@ export default function SiteHeader({ lang, name }: { lang: Lang; name: string })
           </ul>
         </nav>
 
-        <div className="order-2 ml-auto flex items-center gap-2 text-xs font-semibold sm:order-3">
+        <div className="order-2 ml-auto flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] sm:order-3">
           <Link
             href={lang === "en" ? here : otherHref}
             aria-current={lang === "en" ? "true" : undefined}
             className={
               lang === "en"
-                ? "text-clay-800"
-                : "text-sand-500 transition-colors hover:text-clay-800"
+                ? "text-clay-700"
+                : "text-sand-500 transition-colors hover:text-clay-700"
             }
           >
             EN
@@ -80,8 +83,8 @@ export default function SiteHeader({ lang, name }: { lang: Lang; name: string })
             aria-current={lang === "id" ? "true" : undefined}
             className={
               lang === "id"
-                ? "text-clay-800"
-                : "text-sand-500 transition-colors hover:text-clay-800"
+                ? "text-clay-700"
+                : "text-sand-500 transition-colors hover:text-clay-700"
             }
           >
             ID

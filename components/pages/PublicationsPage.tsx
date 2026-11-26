@@ -1,5 +1,7 @@
-import PageHeader from "@/components/PageHeader";
+import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
+import Disclosure from "@/components/Disclosure";
 import Markdown from "@/components/Markdown";
+import PageHeader from "@/components/PageHeader";
 import type { Lang } from "@/lib/content";
 import { getPublications } from "@/lib/content";
 import { ui } from "@/lib/i18n";
@@ -10,39 +12,40 @@ export default function PublicationsPage({ lang }: { lang: Lang }) {
 
   return (
     <main>
-      <PageHeader title={t.publications.title} intro={t.publications.intro} />
+      <PageHeader
+        title={t.publications.title}
+        intro={t.publications.intro}
+        eyebrow={t.publications.count(publications.length)}
+      />
 
-      <div className="mx-auto max-w-5xl px-5 pb-20 sm:px-8">
-        <div className="max-w-4xl">
-          {publications.length ? (
-            <ol className="space-y-6">
-              {publications.map((publication) => (
-                <li
-                  key={publication.slug}
-                  className="border-b border-sand-200 pb-6 last:border-b-0 last:pb-0"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-clay-800">
+      <div className="mx-auto max-w-6xl px-7 pb-20">
+        {publications.length ? (
+          <ol className="border-b border-sand-200">
+            {publications.map((publication, index) => (
+              <li
+                key={publication.slug}
+                className="grid gap-3 border-t border-sand-200 py-9 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-6"
+              >
+                <span className="pt-0.5 font-mono text-xs text-sand-500">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <div className="max-w-3xl">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-clay-700">
                     {publication.tahun}
                     {publication.wadah ? ` · ${publication.wadah}` : ""}
                   </p>
-                  <h2 className="mt-2 font-serif text-xl font-semibold leading-snug tracking-tight text-sand-900">
+                  <h2 className="mt-2 font-serif text-2xl font-medium leading-snug tracking-tight text-sand-900">
                     {publication.judul}
                   </h2>
                   {publication.penulis ? (
-                    <p className="mt-1 text-sm italic text-sand-600">
-                      {publication.penulis}
-                    </p>
+                    <p className="mt-2 text-sm text-sand-500">{publication.penulis}</p>
                   ) : null}
 
                   {publication.body ? (
-                    <details className="mt-3">
-                      <summary className="cursor-pointer text-sm font-medium text-clay-800">
-                        {t.publications.abstract}
-                      </summary>
-                      <div className="mt-3">
-                        <Markdown>{publication.body}</Markdown>
-                      </div>
-                    </details>
+                    <Disclosure label={t.publications.abstract}>
+                      <Markdown>{publication.body}</Markdown>
+                    </Disclosure>
                   ) : null}
 
                   {publication.tautan ? (
@@ -50,18 +53,19 @@ export default function PublicationsPage({ lang }: { lang: Lang }) {
                       href={publication.tautan}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-3 inline-block text-sm font-medium text-clay-800 underline-offset-4 hover:underline"
+                      className="group mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-clay-700 transition-colors hover:text-clay-900"
                     >
-                      {t.publications.link} →
+                      {t.publications.link}
+                      <ArrowTopRightOnSquareIcon className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </a>
                   ) : null}
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="text-sand-500">{t.publications.empty}</p>
-          )}
-        </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="text-sand-500">{t.publications.empty}</p>
+        )}
       </div>
     </main>
   );

@@ -1,3 +1,9 @@
+import {
+  ArrowUpRightIcon,
+  ChevronRightIcon,
+  DocumentArrowDownIcon,
+  EnvelopeIcon,
+} from "@heroicons/react/24/outline";
 import Image from "next/image";
 import Link from "next/link";
 import type { Lang } from "@/lib/content";
@@ -16,10 +22,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
   const settings = getSettings(lang);
   const activities = getActivities(lang).slice(0, 3);
   const base = lang === "en" ? "" : "/id";
+  const nameParts = settings.nama.trim().split(/\s+/).filter(Boolean);
+  const firstName = nameParts.slice(0, -1).join(" ");
+  const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : "";
   const initials =
-    settings.nama
-      .split(/\s+/)
-      .filter(Boolean)
+    nameParts
       .slice(0, 2)
       .map((word) => word[0]?.toUpperCase())
       .join("") || "P";
@@ -29,134 +36,167 @@ export default function HomePage({ lang }: { lang: Lang }) {
       href: `${base}/courses/`,
       title: t.nav.courses,
       text: t.home.cards.courses,
-      count: getCourses(lang).length,
+      meta: t.courses.count(getCourses(lang).length),
     },
     {
       href: `${base}/research/`,
       title: t.nav.research,
       text: t.home.cards.research,
-      count: getResearch(lang).length,
+      meta: t.research.count(getResearch(lang).length),
     },
     {
       href: `${base}/publications/`,
       title: t.nav.publications,
       text: t.home.cards.publications,
-      count: getPublications(lang).length,
+      meta: t.publications.count(getPublications(lang).length),
     },
     {
       href: `${base}/activities/`,
       title: t.nav.activities,
       text: t.home.cards.activities,
-      count: getActivities(lang).length,
+      meta: t.activities.count(getActivities(lang).length),
     },
   ];
 
   return (
     <main>
-      <section className="mx-auto grid max-w-5xl items-center gap-10 px-5 pb-16 pt-14 sm:px-8 sm:pt-20 md:grid-cols-[1.35fr_1fr]">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-clay-800">
-            {settings.jabatan ||
-              (lang === "en" ? "Academic Portfolio" : "Portofolio Akademik")}
-          </p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-sand-900 sm:text-5xl">
-            {settings.nama}
-          </h1>
-          {settings.gelar ? (
-            <p className="mt-2 text-lg text-sand-500">{settings.gelar}</p>
-          ) : null}
-          {settings.institusi ? (
-            <p className="mt-1 text-lg text-sand-600">{settings.institusi}</p>
-          ) : null}
-
-          {settings.bio ? (
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-sand-700">
-              {settings.bio}
+      <section className="mx-auto max-w-6xl px-7 pb-20 pt-12 sm:pt-16">
+        <div className="grid items-start gap-14 md:grid-cols-[minmax(0,1fr)_17rem]">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-clay-700">
+              {settings.jabatan ||
+                (lang === "en" ? "Academic Portfolio" : "Portofolio Akademik")}
             </p>
-          ) : null}
+            <h1 className="mt-5 max-w-3xl font-serif text-6xl font-medium leading-[0.95] tracking-tight text-sand-900 sm:text-7xl lg:text-8xl">
+              {firstName ? `${firstName} ` : ""}
+              {lastName ? (
+                <span className="text-clay-600">{lastName}</span>
+              ) : (
+                settings.nama
+              )}
+            </h1>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            {settings.email ? (
-              <a
-                href={`mailto:${settings.email}`}
-                className="rounded-full bg-sand-900 px-4 py-2 text-sm font-medium text-sand-50 transition-colors hover:bg-clay-900"
-              >
-                {t.hero.email}
-              </a>
+            {settings.gelar || settings.institusi ? (
+              <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-2xl text-sand-500">
+                {settings.gelar ? <span>{settings.gelar}</span> : null}
+                {settings.gelar && settings.institusi ? (
+                  <span aria-hidden className="text-sand-300">
+                    ·
+                  </span>
+                ) : null}
+                {settings.institusi ? <span>{settings.institusi}</span> : null}
+              </p>
             ) : null}
-            {settings.cv ? (
-              <a
-                href={settings.cv}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-sand-300 px-4 py-2 text-sm font-medium text-sand-700 transition-colors hover:border-clay-800 hover:text-clay-800"
-              >
-                {t.hero.cv}
-              </a>
+
+            {settings.bio ? (
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-sand-600">
+                {settings.bio}
+              </p>
             ) : null}
-            {settings.tautan?.map((link) => (
-              <a
-                key={`${link.label}-${link.url}`}
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm font-medium text-clay-800 underline-offset-4 hover:underline"
-              >
-                {link.label}
-              </a>
-            ))}
+
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              {settings.email ? (
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="group inline-flex items-center gap-2 border-b border-clay-700 pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-clay-700 transition-colors hover:border-clay-900 hover:text-clay-900"
+                >
+                  <EnvelopeIcon className="size-4" />
+                  {t.hero.email}
+                  <ArrowUpRightIcon className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              ) : null}
+              {settings.cv ? (
+                <a
+                  href={settings.cv}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-2 border-b border-sand-300 pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-sand-600 transition-colors hover:border-clay-700 hover:text-clay-700"
+                >
+                  <DocumentArrowDownIcon className="size-4" />
+                  {t.hero.cv}
+                </a>
+              ) : null}
+            </div>
+
+            {settings.tautan?.length ? (
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                {settings.tautan.map((link) => (
+                  <li key={`${link.label}-${link.url}`}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-sand-500 transition-colors hover:text-clay-700"
+                    >
+                      {link.label}
+                      <ArrowUpRightIcon className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
-        </div>
 
-        <div className="mx-auto w-full max-w-xs">
-          {settings.foto ? (
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand-200 shadow-sm">
-              <Image
-                src={settings.foto}
-                alt={settings.nama}
-                fill
-                sizes="(min-width: 768px) 320px, 80vw"
-                className="object-cover"
-              />
-            </div>
-          ) : (
-            <div className="flex aspect-[4/5] items-center justify-center rounded-2xl bg-gradient-to-br from-clay-800 to-sand-800 font-serif text-6xl text-sand-50 shadow-sm">
-              {initials}
-            </div>
-          )}
+          <div className="relative mx-auto w-full max-w-[17rem] md:justify-self-end">
+            <div
+              aria-hidden
+              className="absolute -left-3 -top-3 h-full w-full border border-sand-300"
+            />
+            {settings.foto ? (
+              <div className="relative aspect-[4/5] overflow-hidden bg-tint">
+                <Image
+                  src={settings.foto}
+                  alt={settings.nama}
+                  fill
+                  sizes="(min-width: 768px) 272px, 70vw"
+                  className="object-cover grayscale-[0.55]"
+                />
+              </div>
+            ) : (
+              <div className="relative flex aspect-[4/5] items-center justify-center bg-tint font-serif text-6xl text-clay-700">
+                {initials}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      <section className="border-y border-sand-200 bg-sand-50/60">
-        <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="font-serif text-2xl font-semibold tracking-tight text-sand-900">
-              {t.home.recent}
-            </h2>
+      <section className="border-y border-sand-200 bg-tint">
+        <div className="mx-auto max-w-6xl px-7 py-14">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-clay-700">
+                {t.nav.activities}
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-sand-900">
+                {t.home.recent}
+              </h2>
+            </div>
             <Link
               href={`${base}/activities/`}
-              className="text-sm font-medium text-clay-800 underline-offset-4 hover:underline"
+              className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-sand-500 underline decoration-sand-300 underline-offset-4 transition-colors hover:text-clay-700 hover:decoration-clay-700/40"
             >
-              {t.home.viewAll} →
+              {t.home.viewAll}
+              <ChevronRightIcon className="size-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
           {activities.length ? (
-            <ul className="mt-8 divide-y divide-sand-200 border-y border-sand-200">
+            <ul className="mt-8 border-t border-sand-300/70">
               {activities.map((activity) => (
                 <li
                   key={activity.slug}
-                  className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6"
+                  className="grid gap-2 border-b border-sand-300/70 py-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8"
                 >
-                  <time className="text-sm text-sand-500">
+                  <time className="font-mono text-[11px] uppercase tracking-[0.14em] text-sand-500">
                     {formatDate(activity.tanggal, lang)}
                   </time>
                   <div>
-                    <h3 className="font-serif text-lg font-medium text-sand-900">
+                    <h3 className="font-serif text-xl font-medium text-sand-900">
                       {activity.judul}
                     </h3>
                     {activity.ringkasan ? (
-                      <p className="mt-1 text-sm leading-relaxed text-sand-600">
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-sand-600">
                         {activity.ringkasan}
                       </p>
                     ) : null}
@@ -165,37 +205,45 @@ export default function HomePage({ lang }: { lang: Lang }) {
               ))}
             </ul>
           ) : (
-            <p className="mt-6 text-sand-500">{t.activities.empty}</p>
+            <p className="mt-8 text-sand-500">{t.activities.empty}</p>
           )}
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
-        <h2 className="font-serif text-2xl font-semibold tracking-tight text-sand-900">
+      <section className="mx-auto max-w-6xl px-7 py-16">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-clay-700">
+          {t.home.sections}
+        </p>
+        <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-sand-900">
           {t.home.explore}
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {cards.map((card) => (
+        <div className="mt-8 grid border-l border-t border-sand-200 sm:grid-cols-2">
+          {cards.map((card, index) => (
             <Link
               key={card.href}
               href={card.href}
-              className="group flex items-start justify-between gap-4 rounded-2xl border border-sand-200 bg-sand-50 p-5 transition hover:-translate-y-0.5 hover:border-clay-700/30 hover:shadow-sm"
+              className="group relative flex flex-col justify-between gap-10 border-b border-r border-sand-200 bg-sand-50/60 p-7 transition-colors hover:bg-sand-50"
             >
-              <div>
-                <h3 className="font-serif text-lg font-medium text-sand-900">
-                  {card.title}
-                </h3>
-                <p className="mt-1 text-sm text-sand-500">
-                  {card.text}
-                  {card.count > 0 ? ` · ${card.count}` : ""}
-                </p>
-              </div>
               <span
                 aria-hidden
-                className="text-sand-400 transition group-hover:translate-x-0.5 group-hover:text-clay-800"
+                className="absolute right-6 top-5 font-serif text-6xl leading-none text-ghost transition-colors group-hover:text-clay-200"
               >
-                →
+                {String(index + 1).padStart(2, "0")}
               </span>
+              <div>
+                <h3 className="max-w-[12rem] font-serif text-2xl font-medium tracking-tight text-sand-900 transition-colors group-hover:text-clay-700">
+                  {card.title}
+                </h3>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-sand-500">
+                  {card.text}
+                </p>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sand-500">
+                  {card.meta}
+                </span>
+                <ChevronRightIcon className="size-4 text-sand-500 transition-all group-hover:translate-x-1 group-hover:text-clay-700" />
+              </div>
             </Link>
           ))}
         </div>

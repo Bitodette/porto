@@ -1,5 +1,6 @@
-import PageHeader from "@/components/PageHeader";
+import Disclosure from "@/components/Disclosure";
 import Markdown from "@/components/Markdown";
+import PageHeader from "@/components/PageHeader";
 import type { Lang } from "@/lib/content";
 import { formatDate, getActivities } from "@/lib/content";
 import { ui } from "@/lib/i18n";
@@ -10,46 +11,50 @@ export default function ActivitiesPage({ lang }: { lang: Lang }) {
 
   return (
     <main>
-      <PageHeader title={t.activities.title} intro={t.activities.intro} />
+      <PageHeader
+        title={t.activities.title}
+        intro={t.activities.intro}
+        eyebrow={t.activities.count(activities.length)}
+      />
 
-      <div className="mx-auto max-w-5xl px-5 pb-20 sm:px-8">
-        <div className="max-w-4xl">
-          {activities.length ? (
-            <ol className="border-l-2 border-sand-200 pl-6">
-              {activities.map((activity) => (
-                <li key={activity.slug} className="relative pb-10 last:pb-0">
-                  <span
-                    aria-hidden
-                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-sand-100 bg-clay-700"
-                  />
-                  <time className="text-xs font-semibold uppercase tracking-wide text-sand-500">
+      <div className="mx-auto max-w-6xl px-7 pb-20">
+        {activities.length ? (
+          <ol className="border-b border-sand-200">
+            {activities.map((activity, index) => (
+              <li
+                key={activity.slug}
+                className="grid gap-3 border-t border-sand-200 py-9 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8"
+              >
+                <div>
+                  <time className="font-mono text-[11px] uppercase tracking-[0.14em] text-clay-700">
                     {formatDate(activity.tanggal, lang)}
                   </time>
-                  <h2 className="mt-1 font-serif text-xl font-semibold tracking-tight text-sand-900">
+                  <span className="mt-1.5 block font-mono text-[11px] text-sand-500">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <div>
+                  <h2 className="max-w-3xl font-serif text-2xl font-medium tracking-tight text-sand-900 sm:text-3xl">
                     {activity.judul}
                   </h2>
                   {activity.ringkasan ? (
-                    <p className="mt-2 leading-relaxed text-sand-600">
+                    <p className="mt-3 max-w-3xl leading-relaxed text-sand-600">
                       {activity.ringkasan}
                     </p>
                   ) : null}
                   {activity.body ? (
-                    <details className="mt-3">
-                      <summary className="cursor-pointer text-sm font-medium text-clay-800">
-                        {t.activities.details}
-                      </summary>
-                      <div className="mt-3">
-                        <Markdown>{activity.body}</Markdown>
-                      </div>
-                    </details>
+                    <Disclosure label={t.activities.details}>
+                      <Markdown>{activity.body}</Markdown>
+                    </Disclosure>
                   ) : null}
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="text-sand-500">{t.activities.empty}</p>
-          )}
-        </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="text-sand-500">{t.activities.empty}</p>
+        )}
       </div>
     </main>
   );
