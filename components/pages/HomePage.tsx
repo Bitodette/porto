@@ -60,24 +60,26 @@ export default function HomePage({ lang }: { lang: Lang }) {
 
   return (
     <main>
-      <section className="mx-auto max-w-6xl px-7 pb-20 pt-12 sm:pt-16">
-        <div className="grid items-start gap-14 md:grid-cols-[minmax(0,1fr)_17rem]">
+      <section className="mx-auto max-w-6xl px-7 pb-16 pt-10 sm:pb-20 sm:pt-16">
+        <div className="relative md:grid md:grid-cols-[minmax(0,1fr)_17rem] md:items-start md:gap-14">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-clay-700">
-              {settings.jabatan ||
-                (lang === "en" ? "Academic Portfolio" : "Portofolio Akademik")}
-            </p>
-            <h1 className="mt-5 max-w-3xl font-serif text-6xl font-medium leading-[0.95] tracking-tight text-sand-900 sm:text-7xl lg:text-8xl">
-              {firstName ? `${firstName} ` : ""}
-              {lastName ? (
-                <span className="text-clay-600">{lastName}</span>
-              ) : (
-                settings.nama
-              )}
-            </h1>
+            <div className="pr-[4.5rem] md:pr-0">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-clay-700">
+                {settings.jabatan ||
+                  (lang === "en" ? "Academic Portfolio" : "Portofolio Akademik")}
+              </p>
+              <h1 className="mt-4 max-w-3xl font-serif text-[clamp(2rem,10vw,3rem)] font-medium leading-[0.95] tracking-tight text-sand-900 sm:mt-5 sm:text-7xl lg:text-8xl">
+                {firstName ? `${firstName} ` : ""}
+                {lastName ? (
+                  <span className="text-clay-600">{lastName}</span>
+                ) : (
+                  settings.nama
+                )}
+              </h1>
+            </div>
 
             {settings.gelar || settings.institusi ? (
-              <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-2xl text-sand-500">
+              <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-lg text-sand-500 sm:mt-6 sm:text-2xl">
                 {settings.gelar ? <span>{settings.gelar}</span> : null}
                 {settings.gelar && settings.institusi ? (
                   <span aria-hidden className="text-sand-300">
@@ -89,12 +91,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
             ) : null}
 
             {settings.bio ? (
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-sand-600">
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-sand-600 sm:mt-7 sm:text-lg">
                 {settings.bio}
               </p>
             ) : null}
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 sm:mt-9">
               {settings.email ? (
                 <a
                   href={`mailto:${settings.email}`}
@@ -137,10 +139,10 @@ export default function HomePage({ lang }: { lang: Lang }) {
             ) : null}
           </div>
 
-          <div className="relative mx-auto w-full max-w-[17rem] md:justify-self-end">
+          <div className="absolute right-0 top-0 w-16 md:relative md:w-full md:max-w-[17rem] md:justify-self-end">
             <div
               aria-hidden
-              className="absolute -left-3 -top-3 h-full w-full border border-sand-300"
+              className="absolute -left-2 -top-2 h-full w-full border border-sand-300 sm:-left-3 sm:-top-3"
             />
             {settings.foto ? (
               <div className="relative aspect-[4/5] overflow-hidden bg-tint">
@@ -148,12 +150,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
                   src={settings.foto}
                   alt={settings.nama}
                   fill
-                  sizes="(min-width: 768px) 272px, 70vw"
+                  sizes="(min-width: 768px) 272px, 64px"
                   className="object-cover grayscale-[0.55]"
                 />
               </div>
             ) : (
-              <div className="relative flex aspect-[4/5] items-center justify-center bg-tint font-serif text-6xl text-clay-700">
+              <div className="relative flex aspect-[4/5] items-center justify-center bg-tint font-serif text-xl text-clay-700 sm:text-6xl">
                 {initials}
               </div>
             )}
