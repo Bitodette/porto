@@ -24,11 +24,11 @@ export default function SiteHeader({ lang, name }: { lang: Lang; name: string })
     lang === "en" ? (here === "/" ? "/id/" : `/id${here}`) : here.replace(/^\/id/, "") || "/";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-stone-50/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-sand-200/80 bg-sand-100/90 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4 sm:px-8">
         <Link
           href={`${base}/`}
-          className="font-serif text-lg font-semibold tracking-tight text-stone-900"
+          className="font-serif text-lg font-semibold tracking-tight text-sand-900"
         >
           {name || "Portfolio"}
         </Link>
@@ -48,10 +48,10 @@ export default function SiteHeader({ lang, name }: { lang: Lang; name: string })
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`transition-colors hover:text-teal-800 ${
+                    className={`transition-colors hover:text-clay-800 ${
                       active
-                        ? "font-medium text-teal-800"
-                        : "text-stone-600"
+                        ? "font-medium text-clay-800"
+                        : "text-sand-600"
                     }`}
                   >
                     {link.label}
@@ -68,20 +68,20 @@ export default function SiteHeader({ lang, name }: { lang: Lang; name: string })
             aria-current={lang === "en" ? "true" : undefined}
             className={
               lang === "en"
-                ? "text-teal-800"
-                : "text-stone-400 transition-colors hover:text-teal-800"
+                ? "text-clay-800"
+                : "text-sand-500 transition-colors hover:text-clay-800"
             }
           >
             EN
           </Link>
-          <span className="text-stone-300">/</span>
+          <span className="text-sand-300">/</span>
           <Link
             href={lang === "id" ? here : otherHref}
             aria-current={lang === "id" ? "true" : undefined}
             className={
               lang === "id"
-                ? "text-teal-800"
-                : "text-stone-400 transition-colors hover:text-teal-800"
+                ? "text-clay-800"
+                : "text-sand-500 transition-colors hover:text-clay-800"
             }
           >
             ID

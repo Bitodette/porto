@@ -55,22 +55,22 @@ export default function HomePage({ lang }: { lang: Lang }) {
     <main>
       <section className="mx-auto grid max-w-5xl items-center gap-10 px-5 pb-16 pt-14 sm:px-8 sm:pt-20 md:grid-cols-[1.35fr_1fr]">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal-800">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-clay-800">
             {settings.jabatan ||
               (lang === "en" ? "Academic Portfolio" : "Portofolio Akademik")}
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
+          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-sand-900 sm:text-5xl">
             {settings.nama}
           </h1>
           {settings.gelar ? (
-            <p className="mt-2 text-lg text-stone-500">{settings.gelar}</p>
+            <p className="mt-2 text-lg text-sand-500">{settings.gelar}</p>
           ) : null}
           {settings.institusi ? (
-            <p className="mt-1 text-lg text-stone-600">{settings.institusi}</p>
+            <p className="mt-1 text-lg text-sand-600">{settings.institusi}</p>
           ) : null}
 
           {settings.bio ? (
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-700">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-sand-700">
               {settings.bio}
             </p>
           ) : null}
@@ -79,7 +79,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             {settings.email ? (
               <a
                 href={`mailto:${settings.email}`}
-                className="rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-stone-50 transition-colors hover:bg-teal-900"
+                className="rounded-full bg-sand-900 px-4 py-2 text-sm font-medium text-sand-50 transition-colors hover:bg-clay-900"
               >
                 {t.hero.email}
               </a>
@@ -89,7 +89,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 href={settings.cv}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-colors hover:border-teal-800 hover:text-teal-800"
+                className="rounded-full border border-sand-300 px-4 py-2 text-sm font-medium text-sand-700 transition-colors hover:border-clay-800 hover:text-clay-800"
               >
                 {t.hero.cv}
               </a>
@@ -100,7 +100,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 href={link.url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm font-medium text-teal-800 underline-offset-4 hover:underline"
+                className="text-sm font-medium text-clay-800 underline-offset-4 hover:underline"
               >
                 {link.label}
               </a>
@@ -110,7 +110,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
 
         <div className="mx-auto w-full max-w-xs">
           {settings.foto ? (
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-stone-200 shadow-sm">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand-200 shadow-sm">
               <Image
                 src={settings.foto}
                 alt={settings.nama}
@@ -120,43 +120,43 @@ export default function HomePage({ lang }: { lang: Lang }) {
               />
             </div>
           ) : (
-            <div className="flex aspect-[4/5] items-center justify-center rounded-2xl bg-gradient-to-br from-teal-800 to-stone-800 font-serif text-6xl text-stone-50 shadow-sm">
+            <div className="flex aspect-[4/5] items-center justify-center rounded-2xl bg-gradient-to-br from-clay-800 to-sand-800 font-serif text-6xl text-sand-50 shadow-sm">
               {initials}
             </div>
           )}
         </div>
       </section>
 
-      <section className="border-y border-stone-200 bg-white/60">
+      <section className="border-y border-sand-200 bg-sand-50/60">
         <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="font-serif text-2xl font-semibold tracking-tight text-stone-900">
+            <h2 className="font-serif text-2xl font-semibold tracking-tight text-sand-900">
               {t.home.recent}
             </h2>
             <Link
               href={`${base}/activities/`}
-              className="text-sm font-medium text-teal-800 underline-offset-4 hover:underline"
+              className="text-sm font-medium text-clay-800 underline-offset-4 hover:underline"
             >
               {t.home.viewAll} →
             </Link>
           </div>
 
           {activities.length ? (
-            <ul className="mt-8 divide-y divide-stone-200 border-y border-stone-200">
+            <ul className="mt-8 divide-y divide-sand-200 border-y border-sand-200">
               {activities.map((activity) => (
                 <li
                   key={activity.slug}
                   className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6"
                 >
-                  <time className="text-sm text-stone-500">
+                  <time className="text-sm text-sand-500">
                     {formatDate(activity.tanggal, lang)}
                   </time>
                   <div>
-                    <h3 className="font-serif text-lg font-medium text-stone-900">
+                    <h3 className="font-serif text-lg font-medium text-sand-900">
                       {activity.judul}
                     </h3>
                     {activity.ringkasan ? (
-                      <p className="mt-1 text-sm leading-relaxed text-stone-600">
+                      <p className="mt-1 text-sm leading-relaxed text-sand-600">
                         {activity.ringkasan}
                       </p>
                     ) : null}
@@ -165,13 +165,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
               ))}
             </ul>
           ) : (
-            <p className="mt-6 text-stone-500">{t.activities.empty}</p>
+            <p className="mt-6 text-sand-500">{t.activities.empty}</p>
           )}
         </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
-        <h2 className="font-serif text-2xl font-semibold tracking-tight text-stone-900">
+        <h2 className="font-serif text-2xl font-semibold tracking-tight text-sand-900">
           {t.home.explore}
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -179,20 +179,20 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <Link
               key={card.href}
               href={card.href}
-              className="group flex items-start justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-700/30 hover:shadow-sm"
+              className="group flex items-start justify-between gap-4 rounded-2xl border border-sand-200 bg-sand-50 p-5 transition hover:-translate-y-0.5 hover:border-clay-700/30 hover:shadow-sm"
             >
               <div>
-                <h3 className="font-serif text-lg font-medium text-stone-900">
+                <h3 className="font-serif text-lg font-medium text-sand-900">
                   {card.title}
                 </h3>
-                <p className="mt-1 text-sm text-stone-500">
+                <p className="mt-1 text-sm text-sand-500">
                   {card.text}
                   {card.count > 0 ? ` · ${card.count}` : ""}
                 </p>
               </div>
               <span
                 aria-hidden
-                className="text-stone-300 transition group-hover:translate-x-0.5 group-hover:text-teal-800"
+                className="text-sand-400 transition group-hover:translate-x-0.5 group-hover:text-clay-800"
               >
                 →
               </span>

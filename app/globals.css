@@ -3,21 +3,46 @@
 @theme {
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
     Georgia, serif;
+
+  --color-sand-50: #fdfaf3;
+  --color-sand-100: #f6efe2;
+  --color-sand-200: #eadbc5;
+  --color-sand-300: #d9c4a7;
+  --color-sand-400: #b8a183;
+  --color-sand-500: #7a6752;
+  --color-sand-600: #6a5743;
+  --color-sand-700: #51412f;
+  --color-sand-800: #3c2f21;
+  --color-sand-900: #2b2016;
+  --color-sand-950: #1d150d;
+
+  --color-clay-50: #fbf5ed;
+  --color-clay-100: #f4e4d3;
+  --color-clay-200: #e8cbb0;
+  --color-clay-300: #d8a87f;
+  --color-clay-400: #c48658;
+  --color-clay-500: #ad6d42;
+  --color-clay-600: #915734;
+  --color-clay-700: #76452a;
+  --color-clay-800: #623b26;
+  --color-clay-900: #4b2d1e;
+  --color-clay-950: #2f1b11;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-sand-100);
   }
 
   ::selection {
-    @apply bg-teal-200 text-teal-950;
+    @apply bg-clay-200 text-clay-950;
   }
 }
 
 @layer components {
   .markdown {
-    @apply text-stone-700;
+    @apply text-sand-700;
   }
 
   .markdown > * + * {
@@ -25,11 +50,11 @@
   }
 
   .markdown h2 {
-    @apply mt-8 font-serif text-2xl font-semibold tracking-tight text-stone-900;
+    @apply mt-8 font-serif text-2xl font-semibold tracking-tight text-sand-900;
   }
 
   .markdown h3 {
-    @apply mt-6 font-serif text-xl font-semibold tracking-tight text-stone-900;
+    @apply mt-6 font-serif text-xl font-semibold tracking-tight text-sand-900;
   }
 
   .markdown p {
@@ -45,23 +70,23 @@
   }
 
   .markdown a {
-    @apply text-teal-800 underline underline-offset-4;
+    @apply text-clay-800 underline underline-offset-4;
   }
 
   .markdown strong {
-    @apply font-semibold text-stone-900;
+    @apply font-semibold text-sand-900;
   }
 
   .markdown blockquote {
-    @apply border-l-2 border-stone-300 pl-4 italic text-stone-600;
+    @apply border-l-2 border-sand-300 pl-4 italic text-sand-600;
   }
 
   .markdown code {
-    @apply rounded bg-stone-100 px-1 py-0.5 text-sm text-stone-800;
+    @apply rounded bg-sand-200 px-1 py-0.5 text-sm text-sand-800;
   }
 
   .markdown pre {
-    @apply overflow-x-auto rounded-xl bg-stone-900 p-4 text-sm text-stone-100;
+    @apply overflow-x-auto rounded-xl bg-sand-900 p-4 text-sm text-sand-100;
   }
 
   .markdown pre code {
@@ -69,6 +94,6 @@
   }
 
   .markdown hr {
-    @apply my-8 border-stone-200;
+    @apply my-8 border-sand-200;
   }
 }

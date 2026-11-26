@@ -19,28 +19,28 @@ export default function ResearchPage({ lang }: { lang: Lang }) {
               {projects.map((project) => (
                 <li
                   key={project.slug}
-                  className="rounded-2xl border border-stone-200 bg-white p-6"
+                  className="rounded-2xl border border-sand-200 bg-sand-50 p-6"
                 >
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                     {project.tahun ? (
-                      <span className="text-sm font-semibold text-teal-800">
+                      <span className="text-sm font-semibold text-clay-800">
                         {project.tahun}
                       </span>
                     ) : null}
-                    <h2 className="font-serif text-xl font-semibold tracking-tight text-stone-900">
+                    <h2 className="font-serif text-xl font-semibold tracking-tight text-sand-900">
                       {project.judul}
                     </h2>
                   </div>
 
                   {project.ringkasan ? (
-                    <p className="mt-3 leading-relaxed text-stone-600">
+                    <p className="mt-3 leading-relaxed text-sand-600">
                       {project.ringkasan}
                     </p>
                   ) : null}
 
                   {project.body ? (
                     <details className="mt-4">
-                      <summary className="cursor-pointer text-sm font-medium text-teal-800">
+                      <summary className="cursor-pointer text-sm font-medium text-clay-800">
                         {t.research.details}
                       </summary>
                       <div className="mt-3">
@@ -54,7 +54,7 @@ export default function ResearchPage({ lang }: { lang: Lang }) {
                       href={project.tautan}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-block text-sm font-medium text-teal-800 underline-offset-4 hover:underline"
+                      className="mt-4 inline-block text-sm font-medium text-clay-800 underline-offset-4 hover:underline"
                     >
                       {t.research.link} →
                     </a>
@@ -63,7 +63,7 @@ export default function ResearchPage({ lang }: { lang: Lang }) {
               ))}
             </ul>
           ) : (
-            <p className="text-stone-500">{t.research.empty}</p>
+            <p className="text-sand-500">{t.research.empty}</p>
           )}
         </div>
       </div>

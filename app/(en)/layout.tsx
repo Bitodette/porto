@@ -22,7 +22,7 @@ export default function EnLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col bg-stone-50 text-stone-900 antialiased">
+      <body className="flex min-h-screen flex-col bg-sand-100 text-sand-900 antialiased">
         <SiteHeader lang="en" name={settings.nama} />
         <div className="flex-1">{children}</div>
         <SiteFooter lang="en" name={settings.nama} email={settings.email} />

@@ -26,13 +26,13 @@ export default function CoursesPage({ lang }: { lang: Lang }) {
                 <li key={course.slug}>
                   <Link
                     href={`${base}/courses/${course.slug}/`}
-                    className="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-teal-700/30 hover:shadow-md"
+                    className="group flex h-full flex-col rounded-2xl border border-sand-200 bg-sand-50 p-6 transition hover:-translate-y-0.5 hover:border-clay-700/30 hover:shadow-md"
                   >
-                    <h2 className="font-serif text-xl font-semibold tracking-tight text-stone-900">
+                    <h2 className="font-serif text-xl font-semibold tracking-tight text-sand-900">
                       {course.judul}
                     </h2>
                     {course.deskripsi ? (
-                      <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                      <p className="mt-3 text-sm leading-relaxed text-sand-600">
                         {course.deskripsi}
                       </p>
                     ) : null}
@@ -42,7 +42,7 @@ export default function CoursesPage({ lang }: { lang: Lang }) {
                         {course.topik.map((topic) => (
                           <li
                             key={topic}
-                            className="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-600"
+                            className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-medium text-sand-600"
                           >
                             {topic}
                           </li>
@@ -50,7 +50,7 @@ export default function CoursesPage({ lang }: { lang: Lang }) {
                       </ul>
                     ) : null}
 
-                    <p className="mt-auto pt-5 text-xs font-semibold uppercase tracking-wide text-teal-800">
+                    <p className="mt-auto pt-5 text-xs font-semibold uppercase tracking-wide text-clay-800">
                       {t.courses.chapters(count)} →
                     </p>
                   </Link>
@@ -59,7 +59,7 @@ export default function CoursesPage({ lang }: { lang: Lang }) {
             })}
           </ul>
         ) : (
-          <p className="text-stone-500">{t.courses.empty}</p>
+          <p className="text-sand-500">{t.courses.empty}</p>
         )}
       </div>
     </main>

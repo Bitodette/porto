@@ -19,24 +19,24 @@ export default function PublicationsPage({ lang }: { lang: Lang }) {
               {publications.map((publication) => (
                 <li
                   key={publication.slug}
-                  className="border-b border-stone-200 pb-6 last:border-b-0 last:pb-0"
+                  className="border-b border-sand-200 pb-6 last:border-b-0 last:pb-0"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-teal-800">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-clay-800">
                     {publication.tahun}
                     {publication.wadah ? ` · ${publication.wadah}` : ""}
                   </p>
-                  <h2 className="mt-2 font-serif text-xl font-semibold leading-snug tracking-tight text-stone-900">
+                  <h2 className="mt-2 font-serif text-xl font-semibold leading-snug tracking-tight text-sand-900">
                     {publication.judul}
                   </h2>
                   {publication.penulis ? (
-                    <p className="mt-1 text-sm italic text-stone-600">
+                    <p className="mt-1 text-sm italic text-sand-600">
                       {publication.penulis}
                     </p>
                   ) : null}
 
                   {publication.body ? (
                     <details className="mt-3">
-                      <summary className="cursor-pointer text-sm font-medium text-teal-800">
+                      <summary className="cursor-pointer text-sm font-medium text-clay-800">
                         {t.publications.abstract}
                       </summary>
                       <div className="mt-3">
@@ -50,7 +50,7 @@ export default function PublicationsPage({ lang }: { lang: Lang }) {
                       href={publication.tautan}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-3 inline-block text-sm font-medium text-teal-800 underline-offset-4 hover:underline"
+                      className="mt-3 inline-block text-sm font-medium text-clay-800 underline-offset-4 hover:underline"
                     >
                       {t.publications.link} →
                     </a>
@@ -59,7 +59,7 @@ export default function PublicationsPage({ lang }: { lang: Lang }) {
               ))}
             </ol>
           ) : (
-            <p className="text-stone-500">{t.publications.empty}</p>
+            <p className="text-sand-500">{t.publications.empty}</p>
           )}
         </div>
       </div>

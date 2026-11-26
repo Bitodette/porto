@@ -22,7 +22,7 @@ export default function IdLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <html lang="id">
-      <body className="flex min-h-screen flex-col bg-stone-50 text-stone-900 antialiased">
+      <body className="flex min-h-screen flex-col bg-sand-100 text-sand-900 antialiased">
         <SiteHeader lang="id" name={settings.nama} />
         <div className="flex-1">{children}</div>
         <SiteFooter lang="id" name={settings.nama} email={settings.email} />
