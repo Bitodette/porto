@@ -43,7 +43,7 @@ export default function SiteHeader({
 
         <nav
           aria-label={lang === "en" ? "Main navigation" : "Navigasi utama"}
-          className="order-3 w-full sm:order-2 sm:w-auto sm:flex-1"
+          className="order-3 w-full sm:order-2 sm:flex sm:w-auto sm:flex-1 sm:items-center"
         >
           <ul className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] sm:gap-x-6 sm:text-[11px] sm:tracking-[0.16em]">
             {links.map((link) => {
@@ -54,19 +54,27 @@ export default function SiteHeader({
               return (
                 <li
                   key={link.href}
-                  className={link.href === `${base}/` ? "hidden sm:block" : undefined}
+                  className={`relative ${
+                    link.href === `${base}/` ? "hidden sm:block" : ""
+                  }`}
                 >
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={`transition-colors ${
                       active
-                        ? "text-clay-700 underline decoration-clay-700/40 underline-offset-[6px]"
+                        ? "text-clay-700"
                         : "text-sand-500 hover:text-clay-700"
                     }`}
                   >
                     {link.label}
                   </Link>
+                  {active ? (
+                    <span
+                      aria-hidden
+                      className="absolute inset-x-0 -bottom-1.5 h-px bg-clay-700/40"
+                    />
+                  ) : null}
                 </li>
               );
             })}

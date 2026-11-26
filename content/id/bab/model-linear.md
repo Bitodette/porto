@@ -4,6 +4,7 @@ mata_kuliah: riset-operasi
 ringkasan: Merumuskan program linear dan membaca solusinya, dengan contoh kecil perencanaan produksi.
 urutan: 20
 ---
+
 ## Anatomi program linear
 
 Sebuah program linear memiliki tiga bagian:

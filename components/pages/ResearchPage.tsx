@@ -14,20 +14,19 @@ export default function ResearchPage({ lang }: { lang: Lang }) {
     <main>
       <PageHeader
         title={t.research.title}
-        intro={t.research.intro}
         eyebrow={t.research.count(projects.length)}
       />
 
       <div className="mx-auto max-w-6xl px-7 pb-20">
         {projects.length ? (
           <ul className="border-b border-sand-200">
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <li
                 key={project.slug}
                 className="grid gap-3 border-t border-sand-200 py-9 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-8"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-clay-700">
-                  {project.tahun || String(index + 1).padStart(2, "0")}
+                  {project.tahun}
                 </p>
 
                 <div>

@@ -14,22 +14,17 @@ export default function PublicationsPage({ lang }: { lang: Lang }) {
     <main>
       <PageHeader
         title={t.publications.title}
-        intro={t.publications.intro}
         eyebrow={t.publications.count(publications.length)}
       />
 
       <div className="mx-auto max-w-6xl px-7 pb-20">
         {publications.length ? (
           <ol className="border-b border-sand-200">
-            {publications.map((publication, index) => (
+            {publications.map((publication) => (
               <li
                 key={publication.slug}
-                className="grid gap-3 border-t border-sand-200 py-9 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-6"
+                className="border-t border-sand-200 py-9"
               >
-                <span className="pt-0.5 font-mono text-xs text-sand-500">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
                 <div className="max-w-3xl">
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-clay-700">
                     {publication.tahun}

@@ -1,9 +1,11 @@
-nama: Nama Test
+nama: Muhammad Faried Risky Feriawan
+nama_navbar: Faried
+nama_sorot: Faried
 gelar: S.Kom., M.Kom.
 jabatan: Dosen
 institusi: Universitas Contoh
 bio: Dosen dan peneliti di bidang sistem informasi, dengan fokus pada pengelolaan data, interaksi manusia dan komputer, serta pemanfaatan teknologi untuk mendukung keputusan yang lebih baik. Saya senang mengubah gagasan rumit menjadi materi yang praktis dan riset yang bermanfaat.
-email: andi.pratama@example.ac.id
+email: loremipsum@gmail.com
 foto: /media/pas foto.png
 cv: /media/CV_foto.pdf
 tautan:
@@ -13,15 +15,5 @@ tautan:
     url: https://sinta.kemdikbud.go.id/
   - label: LinkedIn
     url: https://www.linkedin.com/
-pekerjaan:
-  - judul: Dosen, Program Studi Sistem Informasi
-    institusi: Universitas Contoh
-    periode: 2019–sekarang
-    keterangan: Mengajar sistem informasi, pengelolaan data, dan metodologi penelitian.
-pendidikan:
-  - judul: M.Kom. Sistem Informasi
-    institusi: Universitas Contoh
-    periode: 2015–2017
-  - judul: S.Kom. Sistem Informasi
-    institusi: Universitas Contoh
-    periode: 2011–2015
+pekerjaan: []
+pendidikan: []

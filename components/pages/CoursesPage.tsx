@@ -15,14 +15,13 @@ export default function CoursesPage({ lang }: { lang: Lang }) {
     <main>
       <PageHeader
         title={t.courses.title}
-        intro={t.courses.intro}
         eyebrow={t.courses.count(courses.length)}
       />
 
       <div className="mx-auto max-w-6xl px-7 pb-20">
         {courses.length ? (
           <ul className="border-b border-sand-200">
-            {courses.map((course, index) => {
+            {courses.map((course) => {
               const count = chapters.filter(
                 (chapter) => chapter.mata_kuliah === course.slug,
               ).length;
@@ -31,12 +30,8 @@ export default function CoursesPage({ lang }: { lang: Lang }) {
                 <li key={course.slug}>
                   <Link
                     href={`${base}/courses/${course.slug}/`}
-                    className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 border-t border-sand-200 px-2 py-8 transition-colors hover:bg-tint sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:px-4"
+                    className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 border-t border-sand-200 px-2 py-8 transition-colors hover:bg-tint sm:px-4"
                   >
-                    <span className="hidden pt-2 font-mono text-xs text-sand-500 sm:block">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
                     <div>
                       <h2 className="font-serif text-3xl font-medium tracking-tight text-sand-900 transition-colors group-hover:text-clay-700">
                         {course.judul}

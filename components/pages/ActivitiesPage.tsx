@@ -13,14 +13,13 @@ export default function ActivitiesPage({ lang }: { lang: Lang }) {
     <main>
       <PageHeader
         title={t.activities.title}
-        intro={t.activities.intro}
         eyebrow={t.activities.count(activities.length)}
       />
 
       <div className="mx-auto max-w-6xl px-7 pb-20">
         {activities.length ? (
           <ol className="border-b border-sand-200">
-            {activities.map((activity, index) => (
+            {activities.map((activity) => (
               <li
                 key={activity.slug}
                 className="grid gap-3 border-t border-sand-200 py-9 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8"
@@ -29,9 +28,6 @@ export default function ActivitiesPage({ lang }: { lang: Lang }) {
                   <time className="font-mono text-[11px] uppercase tracking-[0.14em] text-clay-700">
                     {formatDate(activity.tanggal, lang)}
                   </time>
-                  <span className="mt-1.5 block font-mono text-[11px] text-sand-500">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
 
                 <div>

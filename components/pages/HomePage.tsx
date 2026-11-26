@@ -117,7 +117,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             ) : null}
 
             {settings.bio ? (
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-sand-600 sm:mt-7 sm:text-lg">
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-sand-600 sm:mt-4 sm:text-lg">
                 {settings.bio}
               </p>
             ) : null}
@@ -291,18 +291,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
           {t.home.explore}
         </h2>
         <div className="mt-8 grid border-l border-t border-sand-200 sm:grid-cols-2">
-          {cards.map((card, index) => (
+          {cards.map((card) => (
             <Link
               key={card.href}
               href={card.href}
               className="group relative flex flex-col justify-between gap-10 border-b border-r border-sand-200 bg-sand-50/60 p-7 transition-colors hover:bg-sand-50"
             >
-              <span
-                aria-hidden
-                className="absolute right-6 top-5 font-serif text-6xl leading-none text-ghost transition-colors group-hover:text-clay-200"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
               <div>
                 <h3 className="max-w-[12rem] font-serif text-2xl font-medium tracking-tight text-sand-900 transition-colors group-hover:text-clay-700">
                   {card.title}

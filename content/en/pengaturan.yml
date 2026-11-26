@@ -1,10 +1,12 @@
-aktifkan_id: true
-nama: Nama Test
+aktifkan_id: false
+nama: Muhammad Faried Risky Feriawan
+nama_navbar: Faried
+nama_sorot: Faried
 gelar: S.Kom., M.Kom.
 jabatan: Lecturer
 institusi: Example University
 bio: A lecturer and researcher in information systems, focusing on data management, human-computer interaction, and the use of technology to support better decisions. I enjoy turning complex ideas into practical lessons and useful research.
-email: andi.pratama@example.ac.id
+email: loremipsum@gmail.com
 foto: /media/pas foto.png
 cv: /media/CV_foto.pdf
 tautan:
@@ -15,14 +17,16 @@ tautan:
   - label: LinkedIn
     url: https://www.linkedin.com/
 pekerjaan:
-  - judul: Lecturer, Information Systems Department
-    institusi: Example University
-    periode: 2019–present
-    keterangan: Teaching information systems, data management, and research methods.
+  - judul: Fullstack Developer Intern
+    institusi: Alterra Bills
+    periode: December 2026 - Februari 2027
+    keterangan: ''
 pendidikan:
-  - judul: M.Kom. in Information Systems
-    institusi: Example University
-    periode: 2015–2017
-  - judul: S.Kom. in Information Systems
-    institusi: Example University
-    periode: 2011–2015
+  - judul: Computer Science
+    institusi: Universitas Sultan Ageng Tirtayasa
+    periode: 2024-2028
+    keterangan: ''
+  - judul: IPS
+    institusi: SMAN 28 Kabupaten Tangerang
+    periode: 2021-2024
+    keterangan: ''

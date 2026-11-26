@@ -11,7 +11,7 @@ export const ui = {
     },
     hero: {
       email: "Email",
-      cv: "Download CV",
+      cv: "CV",
     },
     home: {
       recent: "Recent activities",
@@ -31,7 +31,6 @@ export const ui = {
     },
     courses: {
       title: "Courses",
-      intro: "Courses I teach, with selected chapters and materials.",
       count: (count: number) => `${count} course${count === 1 ? "" : "s"}`,
       chapter: "Chapter",
       chapters: (count: number) => `${count} chapter${count === 1 ? "" : "s"}`,
@@ -41,7 +40,6 @@ export const ui = {
     },
     research: {
       title: "Research",
-      intro: "Current and recent research projects.",
       count: (count: number) => `${count} project${count === 1 ? "" : "s"}`,
       details: "Read more",
       link: "Visit link",
@@ -49,7 +47,6 @@ export const ui = {
     },
     publications: {
       title: "Publications",
-      intro: "Selected publications and conference papers.",
       count: (count: number) => `${count} publication${count === 1 ? "" : "s"}`,
       abstract: "Abstract",
       link: "Open publication",
@@ -57,7 +54,6 @@ export const ui = {
     },
     activities: {
       title: "Activities",
-      intro: "Workshops, guest lectures, and academic activities.",
       count: (count: number) => `${count} activit${count === 1 ? "y" : "ies"}`,
       details: "Read more",
       empty: "No activities have been added yet.",
