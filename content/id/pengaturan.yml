@@ -6,8 +6,8 @@ jabatan: Dosen
 institusi: Universitas Contoh
 bio: Dosen dan peneliti di bidang sistem informasi, dengan fokus pada pengelolaan data, interaksi manusia dan komputer, serta pemanfaatan teknologi untuk mendukung keputusan yang lebih baik. Saya senang mengubah gagasan rumit menjadi materi yang praktis dan riset yang bermanfaat.
 email: loremipsum@gmail.com
-foto: /media/pas foto.png
-cv: /media/CV_foto.pdf
+foto: ''
+cv: ''
 tautan:
   - label: Google Scholar
     url: https://scholar.google.com/

@@ -7,8 +7,8 @@ jabatan: Lecturer
 institusi: Example University
 bio: A lecturer and researcher in information systems, focusing on data management, human-computer interaction, and the use of technology to support better decisions. I enjoy turning complex ideas into practical lessons and useful research.
 email: loremipsum@gmail.com
-foto: /media/pas foto.png
-cv: /media/CV_foto.pdf
+foto: ''
+cv: ''
 tautan:
   - label: Google Scholar
     url: https://scholar.google.com/
