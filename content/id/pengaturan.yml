@@ -1,19 +1,41 @@
-nama: Muhammad Faried Risky Feriawan
-nama_navbar: Faried
-nama_sorot: Faried
-gelar: S.Kom., M.Kom.
-jabatan: Dosen
-institusi: Universitas Contoh
-bio: Dosen dan peneliti di bidang sistem informasi, dengan fokus pada pengelolaan data, interaksi manusia dan komputer, serta pemanfaatan teknologi untuk mendukung keputusan yang lebih baik. Saya senang mengubah gagasan rumit menjadi materi yang praktis dan riset yang bermanfaat.
-email: loremipsum@gmail.com
+nama: Mochamad Lutfi Firmansyah
+nama_navbar: Lutfi Firmansyah
+nama_sorot: Firmansyah
+gelar: D.Eng.
+jabatan: Peneliti Pascadoktoral
+institusi: King Fahd University of Petroleum and Minerals
+bio: Peneliti pascadoktoral yang mengembangkan adsorben untuk pengolahan air limbah dan pemulihan logam. Fokus riset saya saat ini adalah adsorben berbiaya rendah dengan fungsionalisasi tinggi. Sebelumnya, tim kami menelusuri potensi urban mining di Indonesia dengan mengembangkan strategi daur ulang limbah elektronik, terutama limbah ponsel. Saya juga senang memperkenalkan sains kepada anak-anak melalui eksperimen sederhana.
+email: mochamad.firmansyah@kfupm.edu.sa
 foto: ''
 cv: ''
 tautan:
-  - label: Google Scholar
-    url: https://scholar.google.com/
-  - label: SINTA
-    url: https://sinta.kemdikbud.go.id/
-  - label: LinkedIn
-    url: https://www.linkedin.com/
-pekerjaan: []
-pendidikan: []
+  - label: ORCID
+    url: https://orcid.org/0000-0003-1844-0947
+  - label: Scopus
+    url: https://www.scopus.com/authid/detail.uri?authorId=56536884300
+pekerjaan:
+  - judul: Peneliti Pascadoktoral
+    institusi: King Fahd University of Petroleum and Minerals, Arab Saudi
+    periode: 2023–sekarang
+    keterangan: Interdisciplinary Research Center for Refining and Advanced Chemicals (CRAC). Mengembangkan adsorben berbiaya rendah dengan fungsionalisasi tinggi untuk pengolahan air limbah dan pemulihan logam.
+  - judul: Peneliti Tamu
+    institusi: Universiti Teknologi Malaysia, Malaysia
+    periode: Jan 2022–Jan 2023
+    keterangan: ''
+  - judul: Dosen (Asisten Profesor)
+    institusi: Universitas Airlangga, Indonesia
+    periode: 2019–2024
+    keterangan: Program Studi Teknik Nanoteknologi, Fakultas Teknologi Maju dan Multidisiplin.
+pendidikan:
+  - judul: Doktor Teknik (D.Eng.)
+    institusi: Kyushu University, Jepang
+    periode: 2016–2019
+    keterangan: 'Disertasi: Hydrometallurgical Process with Phosphonium-based Ionic Liquid for Selective Recovery of Platinum Group Metals from Automotive Catalyst'
+  - judul: Master of Philosophy (M.Phil.)
+    institusi: Universiti Teknologi Malaysia, Malaysia
+    periode: 2014–2016
+    keterangan: 'Tesis: Platinum Loaded on Fibrous ZSM-5 for Cumene Hydrocracking'
+  - judul: Sarjana Sains (S.Si.)
+    institusi: Institut Teknologi Bandung, Indonesia
+    periode: 2009–2014
+    keterangan: 'Tugas akhir: Investigation into the Addition of a Mesopore-Directing Agent to ZSM-5 (SDA-free)'

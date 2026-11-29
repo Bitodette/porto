@@ -1,32 +1,42 @@
 aktifkan_id: true
-nama: Muhammad Faried Risky Feriawan
-nama_navbar: Faried
-nama_sorot: Faried
-gelar: S.Kom., M.Kom.
-jabatan: Lecturer
-institusi: Example University
-bio: A lecturer and researcher in information systems, focusing on data management, human-computer interaction, and the use of technology to support better decisions. I enjoy turning complex ideas into practical lessons and useful research.
-email: loremipsum@gmail.com
+nama: Mochamad Lutfi Firmansyah
+nama_navbar: Lutfi Firmansyah
+nama_sorot: Firmansyah
+gelar: D.Eng.
+jabatan: Postdoctoral Research Fellow
+institusi: King Fahd University of Petroleum and Minerals
+bio: A postdoctoral research fellow developing adsorbents for wastewater treatment and metal recovery. My current focus is low-cost, highly functionalized adsorbents. Previously, our team explored urban mining in Indonesia by developing an e-waste recycling strategy, especially for mobile phone waste. I also enjoy introducing science to children through simple experiments.
+email: mochamad.firmansyah@kfupm.edu.sa
 foto: ''
 cv: ''
 tautan:
-  - label: Google Scholar
-    url: https://scholar.google.com/
-  - label: SINTA
-    url: https://sinta.kemdikbud.go.id/
-  - label: LinkedIn
-    url: https://www.linkedin.com/
+  - label: ORCID
+    url: https://orcid.org/0000-0003-1844-0947
+  - label: Scopus
+    url: https://www.scopus.com/authid/detail.uri?authorId=56536884300
 pekerjaan:
-  - judul: Fullstack Developer Intern
-    institusi: Alterra Bills
-    periode: December 2026 - Februari 2027
+  - judul: Postdoctoral Research Fellow
+    institusi: King Fahd University of Petroleum and Minerals, Saudi Arabia
+    periode: 2023–present
+    keterangan: Interdisciplinary Research Center for Refining and Advanced Chemicals (CRAC). Developing low-cost, highly functionalized adsorbents for wastewater treatment and metal recovery.
+  - judul: Visiting Researcher
+    institusi: Universiti Teknologi Malaysia, Malaysia
+    periode: Jan 2022–Jan 2023
     keterangan: ''
+  - judul: Assistant Professor
+    institusi: Universitas Airlangga, Indonesia
+    periode: 2019–2024
+    keterangan: Nanotechnology Engineering, Faculty of Advanced Technology and Multidiscipline.
 pendidikan:
-  - judul: Computer Science
-    institusi: Universitas Sultan Ageng Tirtayasa
-    periode: 2024-2028
-    keterangan: ''
-  - judul: IPS
-    institusi: SMAN 28 Kabupaten Tangerang
-    periode: 2021-2024
-    keterangan: ''
+  - judul: Doctor of Engineering (D.Eng.)
+    institusi: Kyushu University, Japan
+    periode: 2016–2019
+    keterangan: 'Dissertation: Hydrometallurgical Process with Phosphonium-based Ionic Liquid for Selective Recovery of Platinum Group Metals from Automotive Catalyst'
+  - judul: Master of Philosophy (M.Phil.)
+    institusi: Universiti Teknologi Malaysia, Malaysia
+    periode: 2014–2016
+    keterangan: 'Thesis: Platinum Loaded on Fibrous ZSM-5 for Cumene Hydrocracking'
+  - judul: Bachelor of Science (S.Si.)
+    institusi: Institut Teknologi Bandung, Indonesia
+    periode: 2009–2014
+    keterangan: 'Thesis: Investigation into the Addition of a Mesopore-Directing Agent to ZSM-5 (SDA-free)'
