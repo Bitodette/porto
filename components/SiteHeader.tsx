@@ -45,40 +45,48 @@ export default function SiteHeader({
           aria-label={lang === "en" ? "Main navigation" : "Navigasi utama"}
           className="order-3 w-full sm:order-2 sm:flex sm:w-auto sm:flex-1 sm:items-center"
         >
-          <ul className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] sm:gap-x-6 sm:text-[11px] sm:tracking-[0.16em]">
-            {links.map((link) => {
-              const active =
-                here === link.href ||
-                (link.href !== `${base}/` && here.startsWith(link.href));
+          <ul className="flex w-full items-center font-mono text-[9px] uppercase tracking-tight sm:w-auto sm:gap-x-6 sm:text-[11px] sm:tracking-[0.16em]">
+          {links.map((link, index) => {
+            const active =
+              here === link.href ||
+              (link.href !== `${base}/` && here.startsWith(link.href));
 
-              return (
-                <li
-                  key={link.href}
-                  className={`relative ${
-                    link.href === `${base}/` ? "hidden sm:block" : ""
+            return (
+              <li
+                key={link.href}
+                className={`relative flex min-w-0 flex-1 justify-center sm:flex-initial sm:justify-start ${
+                  link.href === `${base}/` ? "hidden sm:flex" : ""
+                }`}
+              >
+                {index > 1 ? (
+                  <span
+                    aria-hidden
+                    className="absolute -left-px top-1/2 -translate-x-1/2 -translate-y-1/2 text-sand-300 sm:hidden"
+                  >
+                    |
+                  </span>
+                ) : null}
+                <Link
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative inline-block transition-colors ${
+                    active
+                      ? "text-clay-700"
+                      : "text-sand-500 hover:text-clay-700"
                   }`}
                 >
-                  <Link
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`transition-colors ${
-                      active
-                        ? "text-clay-700"
-                        : "text-sand-500 hover:text-clay-700"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
+                  {link.label}
                   {active ? (
                     <span
                       aria-hidden
                       className="absolute inset-x-0 -bottom-1.5 h-px bg-clay-700/40"
                     />
                   ) : null}
-                </li>
-              );
-            })}
-          </ul>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
         </nav>
 
         {showId ? (
